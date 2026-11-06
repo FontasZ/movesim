@@ -30,6 +30,7 @@ class Position:
     tone: dict = field(default_factory=dict)    # joint-name prefix -> extra stiffness, N·m/rad
     on: str = "floor"                           # "floor" or "chair"
     pillow: bool = False
+    slide: bool = True  # let the contacts slide while settling (lying); not when standing on the hands
 
 
 ARMS_BY_SIDES = {"shoulder_abd_L": 15, "shoulder_abd_R": 15, "elbow_L": 10, "elbow_R": 10}
@@ -78,12 +79,37 @@ POSITIONS = {
         "On hands and knees: hands under the shoulders, knees under the hips, the tops of the "
         "feet on the floor, the back long, looking at the floor.",
         quat_from_axes(-Z, Y, X),  # face down, head toward +x
-        {"hip_flex_L": 90, "hip_flex_R": 90, "knee_L": 90, "knee_R": 90, "ankle_L": 50, "ankle_R": 50,
-         "shoulder_flex_L": 82, "shoulder_flex_R": 82, "shoulder_abd_L": -5, "shoulder_abd_R": -5,
-         "elbow_L": 0, "elbow_R": 0, "wrist_flex_L": -70, "wrist_flex_R": -70,
+        # Tuned (with the tone below) so that the body lands with the wrists about 3 cm ahead of
+        # the shoulders and the knees about 2 cm ahead of the hips, and stays there.
+        {"hip_flex_L": 75, "hip_flex_R": 75, "knee_L": 100, "knee_R": 100,
+         "ankle_L": 45, "ankle_R": 45, "toes_L": 20, "toes_R": 20,
+         "shoulder_flex_L": 78, "shoulder_flex_R": 78, "shoulder_abd_L": -5, "shoulder_abd_R": -5,
+         "elbow_L": 5, "elbow_R": 5, "wrist_flex_L": -80, "wrist_flex_R": -80,
          "pronation_L": 90, "pronation_R": 90},
-        {"L": 3000, "T": 3000, "C": 150, "hip": 300, "knee": 100, "shoulder": 300, "elbow": 300,
-         "sc_": 300, "ac_": 300, "wrist": 30}),
+        # Standing on four limbs is held: straight arms, the shoulder girdle and the hips carry
+        # the trunk like a table. The trunk hangs between them like a bridge, so it needs far less
+        # tone than sitting: with 300 per level the lower back sinks about 10° from its standing
+        # curve (19° with none), and a movement of the pelvis still travels up the spine.
+        {"L": 300, "T": 300, "C": 150, "hip": 300, "knee": 100, "shoulder": 300, "elbow": 300,
+         "sc_": 300, "ac_": 300, "wrist": 300},
+        slide=False),
+    "down_dog": Position(
+        "On hands and feet with the hips high, the body an upside-down V (the yoga \"downward dog\"): "
+        "arms long overhead, legs nearly straight, heels toward the floor.",
+        # The trunk slopes 45° down toward the hands.
+        quat_from_axes([-np.sqrt(.5), 0, -np.sqrt(.5)], Y, [np.sqrt(.5), 0, -np.sqrt(.5)]),
+        {"hip_flex_L": 85, "hip_flex_R": 85, "knee_L": 5, "knee_R": 5, "ankle_L": -15, "ankle_R": -15,
+         "toes_L": 0, "toes_R": 0, "shoulder_flex_L": 160, "shoulder_flex_R": 160,
+         "shoulder_abd_L": 0, "shoulder_abd_R": 0, "elbow_L": 5, "elbow_R": 5,
+         "wrist_flex_L": -45, "wrist_flex_R": -45, "pronation_L": 90, "pronation_R": 90},
+        # Held like hands and knees, with straight knees and the ankles held too. It settles with
+        # the hips 77 cm up, hands and feet 1.04 m apart, the heels a few cm off the floor (the
+        # ankles at the end of their range) and the lower back a little rounded, like a beginner.
+        # The feet carry a lot of shear: a longer stance, or bending a knee more than about 20°,
+        # lets them slide back until the V collapses.
+        {"L": 300, "T": 300, "C": 150, "hip": 300, "knee": 300, "ankle": 100, "shoulder": 300,
+         "elbow": 300, "sc_": 300, "ac_": 300, "wrist": 300},
+        slide=False),
 }
 
 

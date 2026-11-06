@@ -1,0 +1,137 @@
+{
+ "title": "Cat and cow (from yoga)",
+ "start": "hands_knees",
+ "fps": 30,
+ "frames": 2968,
+ "bodies": [
+  "pelvis",
+  "L5",
+  "L4",
+  "L3",
+  "L2",
+  "L1",
+  "T12",
+  "T11",
+  "T10",
+  "T9",
+  "T8",
+  "T7",
+  "T6",
+  "T5",
+  "T4",
+  "T3",
+  "T2",
+  "T1",
+  "C7",
+  "C6",
+  "C5",
+  "C4",
+  "C3",
+  "C2",
+  "C1",
+  "skull",
+  "thigh_L",
+  "shin_L",
+  "foot_L",
+  "toes_L",
+  "clavicle_L",
+  "scapula_L",
+  "humerus_L",
+  "forearm_L",
+  "hand_L",
+  "thigh_R",
+  "shin_R",
+  "foot_R",
+  "toes_R",
+  "clavicle_R",
+  "scapula_R",
+  "humerus_R",
+  "forearm_R",
+  "hand_R"
+ ],
+ "handles": [
+  "knee_L",
+  "knee_R",
+  "forehead",
+  "asis_L",
+  "asis_R",
+  "sternum",
+  "palm_L",
+  "palm_R",
+  "shoulder_L",
+  "shoulder_R",
+  "ankle_L",
+  "ankle_R",
+  "elbow_L",
+  "elbow_R",
+  "chin",
+  "temple",
+  "pubis",
+  "toes_L",
+  "toes_R"
+ ],
+ "captions": [
+  {
+   "start": 0.5,
+   "end": 2.5,
+   "text": "Come onto your hands and knees: hands under the shoulders, knees under the hips, the tops of the feet on the floor."
+  },
+  {
+   "start": 2.5,
+   "end": 9.5,
+   "text": "Let the head hang toward the floor, only in the neck, and bring it back."
+  },
+  {
+   "start": 9.5,
+   "end": 17.0,
+   "text": "Lift the face a little to look forward, and come back. Notice how little of the back takes part."
+  },
+  {
+   "start": 17.0,
+   "end": 33.01,
+   "text": "Tuck the tailbone under, a little, as if a tail went between the legs. Let it go back. Feel how far up the back the movement travels."
+  },
+  {
+   "start": 33.01,
+   "end": 49.01,
+   "text": "Now tip the tailbone up, so the belly sinks toward the floor. Come back."
+  },
+  {
+   "start": 49.01,
+   "end": 59.02,
+   "text": "The cat: tuck the tail, round the whole back up toward the ceiling, and let the head hang. Come back to a long back."
+  },
+  {
+   "start": 59.02,
+   "end": 69.02,
+   "text": "The cow: tip the tail up, let the belly and the chest sink, and lift the face to look forward. Come back."
+  },
+  {
+   "start": 69.02,
+   "end": 75.82,
+   "text": "Go slowly from cat to cow and back, letting the movement start at the tail and arrive at the head."
+  },
+  {
+   "start": 75.82,
+   "end": 82.62,
+   "text": "And the cow."
+  },
+  {
+   "start": 82.62,
+   "end": 89.42,
+   "text": "Cat again."
+  },
+  {
+   "start": 89.42,
+   "end": 96.92,
+   "text": "And cow."
+  },
+  {
+   "start": 96.92,
+   "end": 98.92,
+   "text": "Rest."
+  }
+ ],
+ "props": [],
+ "seconds": 98.92
+}

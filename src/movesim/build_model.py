@@ -440,7 +440,9 @@ def shoulder_and_arm(x, s, t2_pose):
 <geom name="forearm_{n}" class="flesh" material="flesh_{n.lower()}" type="ellipsoid" pos="-0.005 0 -0.12" size="0.03 0.035 0.11"/>""")
 
     x.open(f'<body name="hand_{n}" pos="0 0 -0.245">')
-    hinge(x, f"wrist_flex_{n}", mirror((0, -1, 0), s), -70, 80, cls="wrist")
+    # Bending back: 70° is the usual active range; passively, as when leaning on the hands on all
+    # fours, the wrist goes further, and 85° lets the hand lie nearly flat under the shoulder.
+    hinge(x, f"wrist_flex_{n}", mirror((0, -1, 0), s), -85, 80, cls="wrist")
     hinge(x, f"wrist_dev_{n}", mirror((1, 0, 0), s), -20, 30, cls="wrist")
     x.add(f"""
 <geom class="bone" type="box" pos="0 0 -0.08" size="0.012 0.042 0.085"/>

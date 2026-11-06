@@ -1,0 +1,302 @@
+{
+  "title": "Cat and cow (from yoga)",
+  "start": "hands_knees",
+  "steps": [
+    {
+      "say": "Come onto your hands and knees: hands under the shoulders, knees under the hips, the tops of the feet on the floor.",
+      "moves": [],
+      "hold": [],
+      "seconds": 0,
+      "stay": 0,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 2,
+      "release": false
+    },
+    {
+      "say": "Let the head hang toward the floor, only in the neck, and bring it back.",
+      "moves": [
+        {
+          "move": "head_nod",
+          "side": "none",
+          "amount": 30,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [],
+      "seconds": 2.5,
+      "stay": 1.0,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 1.0,
+      "release": false
+    },
+    {
+      "say": "Lift the face a little to look forward, and come back. Notice how little of the back takes part.",
+      "moves": [
+        {
+          "move": "head_back",
+          "side": "none",
+          "amount": 25,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [],
+      "seconds": 2.5,
+      "stay": 1.0,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 1.5,
+      "release": false
+    },
+    {
+      "say": "Tuck the tailbone under, a little, as if a tail went between the legs. Let it go back. Feel how far up the back the movement travels.",
+      "moves": [
+        {
+          "move": "hip_straighten",
+          "side": "both",
+          "amount": 15,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [],
+      "seconds": 3.0,
+      "stay": 1.0,
+      "return": true,
+      "repeat": 2,
+      "rest_after": 1.5,
+      "release": false
+    },
+    {
+      "say": "Now tip the tailbone up, so the belly sinks toward the floor. Come back.",
+      "moves": [
+        {
+          "move": "hip_bend",
+          "side": "both",
+          "amount": 10,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [],
+      "seconds": 3.0,
+      "stay": 1.0,
+      "return": true,
+      "repeat": 2,
+      "rest_after": 1.5,
+      "release": false
+    },
+    {
+      "say": "The cat: tuck the tail, round the whole back up toward the ceiling, and let the head hang. Come back to a long back.",
+      "moves": [
+        {
+          "move": "hip_straighten",
+          "side": "both",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "spine_round",
+          "side": "none",
+          "amount": 30,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "head_nod",
+          "side": "none",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [],
+      "seconds": 3.5,
+      "stay": 1.5,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 1.5,
+      "release": false
+    },
+    {
+      "say": "The cow: tip the tail up, let the belly and the chest sink, and lift the face to look forward. Come back.",
+      "moves": [
+        {
+          "move": "hip_bend",
+          "side": "both",
+          "amount": 10,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "spine_arch",
+          "side": "none",
+          "amount": 25,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "head_back",
+          "side": "none",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [],
+      "seconds": 3.5,
+      "stay": 1.5,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 1.5,
+      "release": false
+    },
+    {
+      "say": "Go slowly from cat to cow and back, letting the movement start at the tail and arrive at the head.",
+      "moves": [
+        {
+          "move": "hip_straighten",
+          "side": "both",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "spine_round",
+          "side": "none",
+          "amount": 30,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "head_nod",
+          "side": "none",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [],
+      "seconds": 3,
+      "stay": 0.5,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 0.3,
+      "release": false
+    },
+    {
+      "say": "And the cow.",
+      "moves": [
+        {
+          "move": "hip_bend",
+          "side": "both",
+          "amount": 10,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "spine_arch",
+          "side": "none",
+          "amount": 25,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "head_back",
+          "side": "none",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [],
+      "seconds": 3,
+      "stay": 0.5,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 0.3,
+      "release": false
+    },
+    {
+      "say": "Cat again.",
+      "moves": [
+        {
+          "move": "hip_straighten",
+          "side": "both",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "spine_round",
+          "side": "none",
+          "amount": 30,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "head_nod",
+          "side": "none",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [],
+      "seconds": 3,
+      "stay": 0.5,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 0.3,
+      "release": false
+    },
+    {
+      "say": "And cow.",
+      "moves": [
+        {
+          "move": "hip_bend",
+          "side": "both",
+          "amount": 10,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "spine_arch",
+          "side": "none",
+          "amount": 25,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "head_back",
+          "side": "none",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [],
+      "seconds": 3,
+      "stay": 0.5,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 1.0,
+      "release": false
+    },
+    {
+      "say": "Rest.",
+      "moves": [],
+      "hold": [],
+      "seconds": 0,
+      "stay": 0,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 2,
+      "release": false
+    }
+  ]
+}

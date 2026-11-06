@@ -135,6 +135,7 @@ HOLDS = {  # what can be asked to stay still, and the points that hold it
     "knees": ["knee_L", "knee_R"], "feet": ["ankle_L", "ankle_R"],
     "left_arm": ["palm_L"], "right_arm": ["palm_R"], "shoulders": ["shoulder_L", "shoulder_R"],
     "left_leg": ["knee_L", "ankle_L"], "right_leg": ["knee_R", "ankle_R"], "elbows": ["elbow_L", "elbow_R"],
+    "toes": ["toes_L", "toes_R"],  # the balls of the feet stay planted while the heels may lift
 }
 
 STEP_DEFAULTS = {"moves": [], "hold": [], "seconds": 3.0, "stay": 1.0, "return": True, "repeat": 1,

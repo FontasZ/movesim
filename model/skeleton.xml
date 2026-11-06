@@ -650,7 +650,7 @@
                                               <geom name="forearm_L" class="flesh" material="flesh_l" type="ellipsoid" pos="-0.005 0 -0.12" size="0.03 0.035 0.11"/>
                                               <body name="hand_L" pos="0 0 -0.245">
                                                 <geom class="bonemesh" mesh="hand_L"/>
-                                                <joint name="wrist_flex_L" class="wrist" axis="0 -1 0" range="-70 80"/>
+                                                <joint name="wrist_flex_L" class="wrist" axis="0 -1 0" range="-85 80"/>
                                                 <joint name="wrist_dev_L" class="wrist" axis="1 0 0" range="-20 30"/>
                                                 <geom class="bone" type="box" pos="0 0 -0.08" size="0.012 0.042 0.085"/>
                                                 <geom class="mass" type="box" pos="0 0 -0.08" size="0.015 0.045 0.09" mass="0.45"/>
@@ -700,7 +700,7 @@
                                               <geom name="forearm_R" class="flesh" material="flesh_r" type="ellipsoid" pos="-0.005 0 -0.12" size="0.03 0.035 0.11"/>
                                               <body name="hand_R" pos="0 0 -0.245">
                                                 <geom class="bonemesh" mesh="hand_R"/>
-                                                <joint name="wrist_flex_R" class="wrist" axis="0 -1 0" range="-70 80"/>
+                                                <joint name="wrist_flex_R" class="wrist" axis="0 -1 0" range="-85 80"/>
                                                 <joint name="wrist_dev_R" class="wrist" axis="-1 0 0" range="-20 30"/>
                                                 <geom class="bone" type="box" pos="0 0 -0.08" size="0.012 0.042 0.085"/>
                                                 <geom class="mass" type="box" pos="0 0 -0.08" size="0.015 0.045 0.09" mass="0.45"/>

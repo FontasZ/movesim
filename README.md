@@ -50,9 +50,11 @@ there, `stay`, `return`, `repeat`, `rest_after`, `release` to let go of parts le
 
 **Starting positions:** `hook_lying` (on the back, knees bent, feet standing), `lying_long`
 (legs long), `side_lying_left` / `side_lying_right` (knees bent and stacked, head on a pillow),
-`sitting_chair` (front half of a chair, feet on the floor). Each comes with the small muscle
-tone that holds it, kept separate from the passive tissue: lying with the knees standing needs a
-little hip tone or the knees fall open, and sitting upright needs a lot of trunk tone. While a
+`sitting_chair` (front half of a chair, feet on the floor), `hands_knees` (on all fours) and
+`down_dog` (hands and feet, hips high, as in yoga). Each comes with the small muscle tone that
+holds it, kept separate from the passive tissue: lying with the knees standing needs a little hip
+tone or the knees fall open, sitting upright needs a lot of trunk tone, and standing on the hands
+needs firm arms, shoulders and hips but only a little trunk tone. While a
 joint is turned on purpose, its tone follows the intention instead of resisting it.
 
 **Movements** come in three kinds (the full list with help texts is `MOVES` in
@@ -75,14 +77,15 @@ joint is turned on purpose, its tone follows the intention instead of resisting 
   half hours for the diagonals), `pelvis_circle` (around the clock, either way) and `pelvis_roll`.
 
 Holds: `head`, `pelvis`, `chest`, `knees`, `feet`, `left_arm`, `right_arm`, `shoulders`,
-`left_leg`, `right_leg`, `elbows`.
+`left_leg`, `right_leg`, `elbows`, `toes` (the balls of the feet stay put; the heels may lift).
 
 Points are guided by invisible hands on springs (the green dots in the player show which are
 working); joint intentions by a pull toward the wanted angle. Everything else is passive. Moving
 from one position to another (rolling over, coming to sit) is not available yet.
 
 Sample lessons in `lessons/`: the pelvic clock, knees and head, elbow to knee (lying), turning to look behind
-(sitting), the top arm slides (side-lying), and a test of the building blocks.
+(sitting), the top arm slides (side-lying), cat and cow and the downward dog (two yoga movements),
+and a test of the building blocks.
 
 ## The website
 

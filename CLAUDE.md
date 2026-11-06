@@ -39,6 +39,8 @@ The README describes how to run everything. `docs/knee-tilt-tuning.md` tells wha
   study, page numbers).
 - At the pelvic clock's 12 and 6 the model's chin direction hasn't been checked against a source or a
   practitioner.
+- Down dog sits close to the friction limit at the feet: a longer stance, or bending a knee more
+  than about 20°, and the feet slide back until the V collapses. The pedalling heel lifts only ~2 cm.
 - Model gaps: arms pass through the trunk and each other; opening the top arm in side-lying turns the
   chest only about 4°; a held head still turns somewhat; no transitions between positions.
 - Maybe a gentler public name and a domain of its own.

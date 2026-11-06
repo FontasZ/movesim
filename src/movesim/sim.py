@@ -90,14 +90,19 @@ def set_start_pose(model, data, position):
     hands_to_knees(model, data)
 
 
-def settle(model, data, max_time=15.0, tol=1e-3):
+def settle(model, data, max_time=15.0, tol=1e-3, slide=True):
     """Let the body come to rest, then let it ease out sideways shear.
 
     Dropping a body onto sticky contacts locks in shear that a real body would let go of by
     shifting a little. So everything gets a short spell of low friction: the legs then find
     the pose where their tone carries them without pushing the feet along the floor. (Props
     keep their grip: MuJoCo uses the larger friction of the two surfaces.)
+
+    Not when standing on the hands (slide=False): there the shear holds the limbs where they
+    stand, and with slippery contacts the arms and thighs swing like the legs of a folding table.
     """
+    if not slide:
+        return still(model, data, data.time + max_time, tol)
     still(model, data, data.time + max_time / 3, tol)
     friction = model.geom_friction.copy()
     props = [model.body("pillow").geomadr[0]] + list(range(model.body("chair").geomadr[0],
@@ -164,7 +169,7 @@ def main(positions=None):
     for name in positions or POSITIONS:
         model, data = load(name)
         set_start_pose(model, data, name)
-        t, speed = settle(model, data)
+        t, speed = settle(model, data, slide=POSITIONS[name].slide)
         h = model.geom_size[model.body("pillow").geomadr[0]][2]
         states[name] = (data.qpos.copy(), data.mocap_pos.copy(), data.mocap_quat.copy(), h)
         print(f"  {name}: settled after {t:.1f} s (max joint speed {speed:.1e})")

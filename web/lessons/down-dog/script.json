@@ -1,0 +1,234 @@
+{
+  "title": "Downward dog (from yoga)",
+  "start": "down_dog",
+  "steps": [
+    {
+      "say": "Stand on your hands and feet with the hips high, the body like an upside-down V: arms long, legs nearly straight, heels toward the floor.",
+      "moves": [],
+      "hold": [],
+      "seconds": 0,
+      "stay": 0,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 2,
+      "release": false
+    },
+    {
+      "say": "Let the head hang between the arms, and bring it back.",
+      "moves": [
+        {
+          "move": "head_nod",
+          "side": "none",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [],
+      "seconds": 2.5,
+      "stay": 1.0,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 1.5,
+      "release": false
+    },
+    {
+      "say": "Bend the left knee, so the left heel lifts, and straighten the leg again. Watch what the pelvis and the back do.",
+      "moves": [
+        {
+          "move": "knee_bend",
+          "side": "left",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [
+        "toes"
+      ],
+      "seconds": 2.5,
+      "stay": 1.0,
+      "return": true,
+      "repeat": 2,
+      "rest_after": 1,
+      "release": false
+    },
+    {
+      "say": "Then the right knee.",
+      "moves": [
+        {
+          "move": "knee_bend",
+          "side": "right",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [
+        "toes"
+      ],
+      "seconds": 2.5,
+      "stay": 1.0,
+      "return": true,
+      "repeat": 2,
+      "rest_after": 1.5,
+      "release": false
+    },
+    {
+      "say": "Walk in place: left...",
+      "moves": [
+        {
+          "move": "knee_bend",
+          "side": "left",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [
+        "toes"
+      ],
+      "seconds": 1.5,
+      "stay": 0.3,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 0.2,
+      "release": false
+    },
+    {
+      "say": "...right...",
+      "moves": [
+        {
+          "move": "knee_bend",
+          "side": "right",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [
+        "toes"
+      ],
+      "seconds": 1.5,
+      "stay": 0.3,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 0.2,
+      "release": false
+    },
+    {
+      "say": "...left...",
+      "moves": [
+        {
+          "move": "knee_bend",
+          "side": "left",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [
+        "toes"
+      ],
+      "seconds": 1.5,
+      "stay": 0.3,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 0.2,
+      "release": false
+    },
+    {
+      "say": "...and right, slowly.",
+      "moves": [
+        {
+          "move": "knee_bend",
+          "side": "right",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [
+        "toes"
+      ],
+      "seconds": 1.5,
+      "stay": 0.3,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 1.5,
+      "release": false
+    },
+    {
+      "say": "Send the sit bones up and back, so the back grows long and the chest moves toward the thighs. Come back.",
+      "moves": [
+        {
+          "move": "hip_bend",
+          "side": "both",
+          "amount": 10,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "spine_arch",
+          "side": "none",
+          "amount": 15,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [],
+      "seconds": 3,
+      "stay": 1.5,
+      "return": true,
+      "repeat": 2,
+      "rest_after": 1.5,
+      "release": false
+    },
+    {
+      "say": "Bend both knees a little, and send the sit bones up again: with bent knees the back lengthens more easily. Straighten the legs.",
+      "moves": [
+        {
+          "move": "knee_bend",
+          "side": "both",
+          "amount": 30,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "hip_bend",
+          "side": "both",
+          "amount": 15,
+          "point": "none",
+          "toward": "none"
+        },
+        {
+          "move": "spine_arch",
+          "side": "none",
+          "amount": 20,
+          "point": "none",
+          "toward": "none"
+        }
+      ],
+      "hold": [
+        "toes"
+      ],
+      "seconds": 3.5,
+      "stay": 1.5,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 1.5,
+      "release": false
+    },
+    {
+      "say": "Stay a moment and notice the length of your back.",
+      "moves": [],
+      "hold": [],
+      "seconds": 0,
+      "stay": 0,
+      "return": true,
+      "repeat": 1,
+      "rest_after": 2.5,
+      "release": false
+    }
+  ]
+}
