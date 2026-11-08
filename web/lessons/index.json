@@ -1,23 +1,15 @@
 [
  {
-  "slug": "top-arm-slides",
-  "title": "The top arm slides"
- },
- {
-  "slug": "elbow-to-knee",
-  "title": "Elbow to knee"
- },
- {
   "slug": "pelvic-clock",
   "title": "The pelvic clock"
  },
  {
-  "slug": "looking-behind",
-  "title": "Turning to look behind"
- },
- {
   "slug": "knees-and-head",
   "title": "Knees and head"
+ },
+ {
+  "slug": "elbow-to-knee",
+  "title": "Elbow to knee"
  },
  {
   "slug": "cat-and-cow",
@@ -26,5 +18,13 @@
  {
   "slug": "down-dog",
   "title": "Downward dog (from yoga)"
+ },
+ {
+  "slug": "looking-behind",
+  "title": "Turning to look behind"
+ },
+ {
+  "slug": "top-arm-slides",
+  "title": "The top arm slides"
  }
 ]

@@ -33,6 +33,7 @@ FPS = 30
 UP = np.array([0, 0, 1.0])
 ON_BACK = ("hook_lying", "lying_long")
 HOOK = ("hook_lying",)
+SIDE = ("side_lying_left", "side_lying_right")
 ANY = tuple(POSITIONS)
 SIDES = ("left", "right", "both")
 
@@ -75,6 +76,10 @@ MOVES = {
                         ("left", "right"), ON_BACK),
     "arm_lift": Move("A straight arm lifts from the floor toward the ceiling (90 = hand above the shoulder).",
                      "deg", 90, SIDES, ON_BACK),
+    "arm_open": Move("Lying on the side: the top arm opens, the hand travelling in an arc around the "
+                     "shoulder, up toward the ceiling and on behind (amount = degrees of the arc; from "
+                     "the floor in front of the chest, about 120 brings the hand above the shoulder).",
+                     "deg", 120, ("left", "right"), SIDE),
     "shoulder_lift": Move("A shoulder lifts from the floor toward the ceiling, the arm following.",
                           "cm", 4, SIDES, ON_BACK),
     # Reach: any point toward another point or in a direction (see REACH_POINTS, DIRECTIONS).
@@ -317,6 +322,14 @@ def paths(model, data, move):
     elif name == "arm_lift":
         for s in sides:
             out[f"palm_{s}"] = arc(site(f"palm_{s}"), b.right, body(f"humerus_{s}"), amount, UP)
+    elif name == "arm_open":
+        # Around the body's long axis through the shoulder: up first, then behind. The sense is
+        # set by the first few degrees (`arc` compares end points, which for a long arc starting
+        # below the shoulder picks the way down through the floor).
+        for s in sides:
+            p, pivot = site(f"palm_{s}"), site(f"shoulder_{s}")
+            sign = 1 if (rotate(p, b.head, pivot, 5) - p) @ UP >= 0 else -1
+            out[f"palm_{s}"] = (lambda p, pivot, sign: lambda f: rotate(p, b.head, pivot, sign * amount * f))(p, pivot, sign)
     elif name == "shoulder_lift":
         for s in sides:
             out[f"shoulder_{s}"] = line(site(f"shoulder_{s}"), UP, amount)

@@ -41,6 +41,7 @@ The README describes how to run everything. `docs/knee-tilt-tuning.md` tells wha
   practitioner.
 - Down dog sits close to the friction limit at the feet: a longer stance, or bending a knee more
   than about 20°, and the feet slide back until the V collapses. The pedalling heel lifts only ~2 cm.
-- Model gaps: arms pass through the trunk and each other; opening the top arm in side-lying turns the
-  chest only about 4°; a held head still turns somewhat; no transitions between positions.
+- Model gaps: the arms meet the rib cage but still pass through each other and the legs; opening the
+  top arm in side-lying turns the chest about 12°; sliding the top hand forward gets ~6 of the 15 cm
+  asked; a held head still turns somewhat; no transitions between positions.
 - Maybe a gentler public name and a domain of its own.

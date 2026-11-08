@@ -357,6 +357,12 @@ def ribs(x, lv):
             pts.append(end)
         for a, b in zip(pts, pts[1:]):
             x.add(f'<geom class="rib" fromto="{v(a, b)}"/>')
+    if kind != "floating":
+        # The rib cage as one solid for the forearms and hands (contact bit 8), so a hand in
+        # front of the chest rests on it instead of passing through the ribs. Hidden (group 3).
+        x.add(f'<geom name="{lv.name}_cage" class="cage" type="ellipsoid" '
+              f'pos="{v((d - 0.05) / 2, 0, zc - drop / 2)}" '
+              f'size="{v((d + 0.05) / 2 + 0.01, w + 0.01, lv.height / 2 + drop / 2)}"/>')
     if lv.name in ("T2", "T4", "T6"):  # the sternum, in three pieces riding on the ribs
         x.add(f'<geom class="bone" type="box" pos="{v(d + 0.005, 0, zc - drop - 0.02)}" size="0.006 0.015 0.025"/>')
         if lv.name == "T4":
@@ -380,7 +386,8 @@ def skull(x):
      on the floor. It is too wide at the sides (skull 7 cm, sphere 11 cm), so on a pillow the
      head rests on its true outline instead: 11 cm to the back and top, 8 cm to the sides. A
      narrower outline on the floor would let a face-up head roll to one side and stay there.
-     Contact bits: 4 = floor and chair only, 2 = pillow only (other flesh, 1, touches all). -->
+     Contact bits: 4 = floor and chair only, 2 = pillow only, 8 = rib cage (the arms
+     only); other flesh, 1, touches all props. -->
 <geom name="occiput" class="flesh" type="sphere" pos="0.02 0 0.04" size="0.11" contype="4"/>
 <geom name="head_side" class="flesh" type="ellipsoid" pos="0.02 0 0.04" size="0.11 0.08 0.11" contype="2"/>
 <site name="forehead" pos="0.1 0 0.08" size="0.012"/>
@@ -426,6 +433,9 @@ def shoulder_and_arm(x, s, t2_pose):
 <geom class="bone" type="capsule" fromto="0 0 0  0 0 -0.29" size="0.011"/>
 <geom class="mass" type="capsule" fromto="0 0 -0.02  0 0 -0.27" size="0.045" mass="1.9"/>
 <geom name="arm_{n}" class="flesh" material="flesh_{n.lower()}" type="ellipsoid" pos="-0.01 0 -0.15" size="0.045 0.045 0.13"/>
+<!-- The upper arm meets the rib cage over its lower two thirds (near the shoulder it sits
+     against the ribs anyway): bone hull to bone, ~3.5 cm of arm and chest flesh between. -->
+<geom name="upperarm_{n}" class="limb_cage" type="capsule" fromto="-0.01 0 -0.10  -0.01 0 -0.27" size="0.035"/>
 <geom name="elbow_{n}" class="flesh" type="sphere" pos="-0.02 0 -0.29" size="0.025"/>
 <geom name="deltoid_{n}" class="flesh" material="flesh_{n.lower()}" type="sphere" pos="{v(0, s * 0.02, -0.03)}" size="0.045"/>""")
 
@@ -437,7 +447,7 @@ def shoulder_and_arm(x, s, t2_pose):
 <geom class="bone" type="capsule" fromto="0 {s * 0.012:.3g} 0  0 {s * 0.02:.3g} -0.245" size="0.008"/>
 <geom class="bone" type="capsule" fromto="0 {-s * 0.012:.3g} 0  0 {-s * 0.005:.3g} -0.245" size="0.008"/>
 <geom class="mass" type="capsule" fromto="0 0 -0.02  0 0 -0.23" size="0.035" mass="1.15"/>
-<geom name="forearm_{n}" class="flesh" material="flesh_{n.lower()}" type="ellipsoid" pos="-0.005 0 -0.12" size="0.03 0.035 0.11"/>""")
+<geom name="forearm_{n}" class="hand_flesh" material="flesh_{n.lower()}" type="ellipsoid" pos="-0.005 0 -0.12" size="0.03 0.035 0.11"/>""")
 
     x.open(f'<body name="hand_{n}" pos="0 0 -0.245">')
     # Bending back: 70° is the usual active range; passively, as when leaning on the hands on all
@@ -447,7 +457,7 @@ def shoulder_and_arm(x, s, t2_pose):
     x.add(f"""
 <geom class="bone" type="box" pos="0 0 -0.08" size="0.012 0.042 0.085"/>
 <geom class="mass" type="box" pos="0 0 -0.08" size="0.015 0.045 0.09" mass="0.45"/>
-<geom name="hand_{n}" class="flesh" material="flesh_{n.lower()}" type="ellipsoid" pos="-0.005 0 -0.08" size="0.018 0.045 0.08"/>
+<geom name="hand_{n}" class="hand_flesh" material="flesh_{n.lower()}" type="ellipsoid" pos="-0.005 0 -0.08" size="0.018 0.045 0.08"/>
 <site name="palm_{n}" pos="0.01 0 -0.08" size="0.012"/>""")
     for _ in range(5):
         x.close()
@@ -572,6 +582,10 @@ PREAMBLE = """
            about 2 cm, so the load spreads over several levels as on a real back. -->
       <geom material="flesh" group="1" contype="1" conaffinity="0" condim="3"
             friction="0.9 0.01 0.001" solref="0.02 1" solimp="0.6 0.95 0.02"/>
+      <default class="hand_flesh">
+        <!-- Forearms and hands also meet the rib cage (bit 8). -->
+        <geom contype="9"/>
+      </default>
       <default class="sole">
         <!-- Bare feet on a mat grip well, also against pivoting. -->
         <geom condim="4" friction="1.2 0.02 0.001"/>
@@ -579,6 +593,16 @@ PREAMBLE = """
     </default>
     <default class="mass">
       <geom group="3" rgba="0.5 0.5 0.5 0.1"/>
+    </default>
+    <default class="limb_cage">
+      <!-- Hidden contact shape on a limb that meets only the rib cage (bit 8). -->
+      <geom group="3" contype="8" conaffinity="0" condim="3" friction="0.9 0.01 0.001"
+            solref="0.02 1" solimp="0.6 0.95 0.02" rgba="0.5 0.5 0.5 0.1"/>
+    </default>
+    <default class="cage">
+      <!-- The rib cage, felt only by the arms (bit 8); soft like the other flesh. -->
+      <geom group="3" contype="0" conaffinity="8" condim="3" friction="0.9 0.01 0.001"
+            solref="0.02 1" solimp="0.6 0.95 0.02" rgba="0.5 0.5 0.5 0.1"/>
     </default>
     <default class="hip"><joint stiffness="60" damping="5" user="LIMB:30"/></default>
     <!-- Hip side-to-side and rotation: tissue stiffness plus the small tone that keeps the knees up. -->
@@ -673,6 +697,12 @@ def add_meshes(xml):
                       '    </default>\n    <default class="mass">', 1)
     for n in names:
         xml = re.sub(rf'(\n(\s*)<body name="{n}"[^>]*>)', rf'\1\n\2  <geom class="bonemesh" mesh="{n}"/>', xml, count=1)
+        if n in RIBS and RIBS[n][3] != "floating":
+            # The real ribs, sternum and cartilage reach well in front of the simple outline;
+            # their solid outline (the mesh's convex hull) is the rib cage the hands meet.
+            xml, k = re.subn(rf'<geom name="{n}_cage" class="cage" type="ellipsoid"[^>]*/>',
+                             f'<geom name="{n}_cage" class="cage" type="mesh" mesh="{n}"/>', xml)
+            assert k == 1, n
     return xml
 
 

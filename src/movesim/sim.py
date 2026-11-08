@@ -57,6 +57,15 @@ def flesh(model, *prefixes):
             and (not prefixes or model.geom(g).name.startswith(prefixes))]
 
 
+def set_pillow_height(model, height):
+    """Make the pillow this tall. The collision bounds are set at compile time from the size
+    in the XML, so they must follow, or the head meets a pillow lower than the one drawn."""
+    g = model.body("pillow").geomadr[0]
+    model.geom_size[g][2] = height / 2
+    model.geom_aabb[g][3:] = model.geom_size[g]
+    model.geom_rbound[g] = np.linalg.norm(model.geom_size[g])
+
+
 def set_start_pose(model, data, position):
     """Put the body in the position's pose, just touching the floor (and props) under it."""
     from movesim.positions import POSITIONS
@@ -82,10 +91,34 @@ def set_start_pose(model, data, position):
         mujoco.mj_forward(model, data)
     if pos.pillow:
         top = lowest_point(model, data, flesh(model, "head_side")) - 0.002
-        g = model.body("pillow").geomadr[0]
-        model.geom_size[g][2] = top / 2  # a pillow just thick enough for the head
+        set_pillow_height(model, top)  # a first guess; fit_pillow sizes it on the settled body
         head = data.geom("occiput").xpos
         data.mocap_pos[model.body("pillow").mocapid[0]] = [head[0], head[1], top / 2]
+    mujoco.mj_forward(model, data)
+    hands_to_knees(model, data)
+
+
+def fit_pillow(model, data):
+    """Fit the pillow to the settled body: just thick enough to carry the middle of the head at
+    the height of the base of the neck (T1), so the neck runs level, and starting past the
+    bottom shoulder so only the head rests on it.
+
+    The first guess in set_start_pose is made while the body still rests on the bottom arm,
+    with the chest well off the floor; the chest then sinks, so that guess is far too tall.
+    A neck straight on the upper back would not do either: the chest rises from the hips to
+    the wider shoulders, and continuing that line lifts the head toward the ceiling.
+    """
+    hs = model.geom("head_side").id
+    head = data.geom_xpos[hs]
+    below = head[2] - lowest_point(model, data, [hs])  # middle of the head to its lowest point
+    top = data.body("T1").xpos[2] - below
+    set_pillow_height(model, top)
+    g = model.body("pillow").geomadr[0]
+    neck = data.body("C1").xpos
+    # The head lies toward +x in both side-lying positions; the near edge goes under the top
+    # of the neck, clear of the bottom shoulder.
+    data.mocap_pos[model.body("pillow").mocapid[0]] = [neck[0] + model.geom_size[g][0], head[1], top / 2]
+    data.qvel[:] = 0
     mujoco.mj_forward(model, data)
     hands_to_knees(model, data)
 
@@ -156,7 +189,7 @@ def pillow_height(position):
 def load_settled(position="hook_lying"):
     """The model in its stored, settled starting position, ready to step."""
     model, data = load(position)
-    model.geom_size[model.body("pillow").geomadr[0]][2] = pillow_height(position)
+    set_pillow_height(model, 2 * pillow_height(position))
     mujoco.mj_resetDataKeyframe(model, data, model.key(position).id)
     mujoco.mj_forward(model, data)
     return model, data
@@ -170,6 +203,9 @@ def main(positions=None):
         model, data = load(name)
         set_start_pose(model, data, name)
         t, speed = settle(model, data, slide=POSITIONS[name].slide)
+        if POSITIONS[name].pillow:
+            fit_pillow(model, data)
+            t, speed = settle(model, data, slide=POSITIONS[name].slide)
         h = model.geom_size[model.body("pillow").geomadr[0]][2]
         states[name] = (data.qpos.copy(), data.mocap_pos.copy(), data.mocap_quat.copy(), h)
         print(f"  {name}: settled after {t:.1f} s (max joint speed {speed:.1e})")

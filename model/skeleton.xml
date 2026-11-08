@@ -104,6 +104,10 @@
            about 2 cm, so the load spreads over several levels as on a real back. -->
       <geom material="flesh" group="1" contype="1" conaffinity="0" condim="3"
             friction="0.9 0.01 0.001" solref="0.02 1" solimp="0.6 0.95 0.02"/>
+      <default class="hand_flesh">
+        <!-- Forearms and hands also meet the rib cage (bit 8). -->
+        <geom contype="9"/>
+      </default>
       <default class="sole">
         <!-- Bare feet on a mat grip well, also against pivoting. -->
         <geom condim="4" friction="1.2 0.02 0.001"/>
@@ -114,6 +118,16 @@
     </default>
     <default class="mass">
       <geom group="3" rgba="0.5 0.5 0.5 0.1"/>
+    </default>
+    <default class="limb_cage">
+      <!-- Hidden contact shape on a limb that meets only the rib cage (bit 8). -->
+      <geom group="3" contype="8" conaffinity="0" condim="3" friction="0.9 0.01 0.001"
+            solref="0.02 1" solimp="0.6 0.95 0.02" rgba="0.5 0.5 0.5 0.1"/>
+    </default>
+    <default class="cage">
+      <!-- The rib cage, felt only by the arms (bit 8); soft like the other flesh. -->
+      <geom group="3" contype="0" conaffinity="8" condim="3" friction="0.9 0.01 0.001"
+            solref="0.02 1" solimp="0.6 0.95 0.02" rgba="0.5 0.5 0.5 0.1"/>
     </default>
     <default class="hip"><joint stiffness="60" damping="5" user="1.5719 1.5719 3 0.5"/></default>
     <!-- Hip side-to-side and rotation: tissue stiffness plus the small tone that keeps the knees up. -->
@@ -443,6 +457,7 @@
                       <geom class="rib" fromto="-0.045 -0.08075 0.013 0.0115 -0.135 0.0005"/>
                       <geom class="rib" fromto="0.0115 -0.135 0.0005 0.084 -0.081 -0.031"/>
                       <geom class="rib" fromto="0.084 -0.081 -0.031 0.09975 -0.04725 -0.052"/>
+                      <geom name="T10_cage" class="cage" type="mesh" mesh="T10"/>
                       <body name="T9" pos="0 0 0.03" quat="0.99966 0 0.026177 0">
                         <geom class="bonemesh" mesh="T9"/>
                         <joint name="T9_T10_bend" axis="0 1 0" range="-2 4" stiffness="0" damping="2" user="2.6169 4.2992 2.6 0"/>
@@ -464,6 +479,7 @@
                         <geom class="rib" fromto="-0.045 -0.083 0.0112 0.0145 -0.14 -0.0038"/>
                         <geom class="rib" fromto="0.0145 -0.14 -0.0038 0.092 -0.084 -0.0398"/>
                         <geom class="rib" fromto="0.092 -0.084 -0.0398 0.10925 -0.049 -0.0638"/>
+                        <geom name="T9_cage" class="cage" type="mesh" mesh="T9"/>
                         <body name="T8" pos="0 0 0.027" quat="0.99939 0 0.034899 0">
                           <geom class="bonemesh" mesh="T8"/>
                           <joint name="T8_T9_bend" axis="0 1 0" range="-2 4" stiffness="0" damping="2" user="2.6169 4.2992 2.6 0"/>
@@ -485,6 +501,7 @@
                           <geom class="rib" fromto="-0.045 -0.083 0.0112 0.016 -0.14 -0.0038"/>
                           <geom class="rib" fromto="0.016 -0.14 -0.0038 0.096 -0.084 -0.0398"/>
                           <geom class="rib" fromto="0.096 -0.084 -0.0398 0.114 -0.049 -0.0638"/>
+                          <geom name="T8_cage" class="cage" type="mesh" mesh="T8"/>
                           <body name="T7" pos="0 0 0.027" quat="0.99939 0 0.034899 0">
                             <geom class="bonemesh" mesh="T7"/>
                             <joint name="T7_T8_bend" axis="0 1 0" range="-2 4" stiffness="0" damping="2" user="2.6169 4.2992 2.6 0"/>
@@ -506,6 +523,7 @@
                             <geom class="rib" fromto="-0.045 -0.08075 0.0124 0.016 -0.135 -0.0026"/>
                             <geom class="rib" fromto="0.016 -0.135 -0.0026 0.096 -0.081 -0.0386"/>
                             <geom class="rib" fromto="0.096 -0.081 -0.0386 0.12 -0.02 -0.0626"/>
+                            <geom name="T7_cage" class="cage" type="mesh" mesh="T7"/>
                             <body name="T6" pos="0 0 0.029" quat="0.99939 0 0.034899 0">
                               <geom class="bonemesh" mesh="T6"/>
                               <joint name="T6_T7_bend" axis="0 1 0" range="-2 3" stiffness="0" damping="2" user="2.6169 4.2992 2.6 0"/>
@@ -527,6 +545,7 @@
                               <geom class="rib" fromto="-0.045 -0.0785 0.0106 0.0145 -0.13 -0.0019"/>
                               <geom class="rib" fromto="0.0145 -0.13 -0.0019 0.092 -0.078 -0.0334"/>
                               <geom class="rib" fromto="0.092 -0.078 -0.0334 0.115 -0.02 -0.0544"/>
+                              <geom name="T6_cage" class="cage" type="mesh" mesh="T6"/>
                               <geom class="bone" type="box" pos="0.12 0 -0.0744" size="0.006 0.015 0.025"/>
                               <body name="T5" pos="0 0 0.026" quat="0.99939 0 0.034899 0">
                                 <geom class="bonemesh" mesh="T5"/>
@@ -549,6 +568,7 @@
                                 <geom class="rib" fromto="-0.045 -0.074 0.0106 0.0115 -0.12 0.0006"/>
                                 <geom class="rib" fromto="0.0115 -0.12 0.0006 0.084 -0.072 -0.0264"/>
                                 <geom class="rib" fromto="0.084 -0.072 -0.0264 0.105 -0.02 -0.0444"/>
+                                <geom name="T5_cage" class="cage" type="mesh" mesh="T5"/>
                                 <body name="T4" pos="0 0 0.026" quat="0.99939 0 0.034899 0">
                                   <geom class="bonemesh" mesh="T4"/>
                                   <joint name="T4_T5_bend" axis="0 1 0" range="-2 3" stiffness="0" damping="2" user="2.6169 4.2992 2.6 0"/>
@@ -570,6 +590,7 @@
                                   <geom class="rib" fromto="-0.045 -0.0695 0.0094 0.0085 -0.11 0.0019"/>
                                   <geom class="rib" fromto="0.0085 -0.11 0.0019 0.076 -0.066 -0.0206"/>
                                   <geom class="rib" fromto="0.076 -0.066 -0.0206 0.095 -0.02 -0.0356"/>
+                                  <geom name="T4_cage" class="cage" type="mesh" mesh="T4"/>
                                   <geom class="bone" type="box" pos="0.1 0 -0.0556" size="0.006 0.015 0.025"/>
                                   <site name="sternum" pos="0.11 0 -0.0556" size="0.012"/>
                                   <body name="T3" pos="0 0 0.024" quat="0.99966 0 0.026177 0">
@@ -591,6 +612,7 @@
                                     <geom class="rib" fromto="-0.045 -0.06275 0.0094 0.004 -0.095 0.0044"/>
                                     <geom class="rib" fromto="0.004 -0.095 0.0044 0.064 -0.057 -0.0136"/>
                                     <geom class="rib" fromto="0.064 -0.057 -0.0136 0.08 -0.02 -0.0256"/>
+                                    <geom name="T3_cage" class="cage" type="mesh" mesh="T3"/>
                                     <body name="T2" pos="0 0 0.024" quat="0.99966 0 0.026177 0">
                                       <geom class="bonemesh" mesh="T2"/>
                                       <joint name="T2_T3_bend" axis="0 1 0" range="-1 3" stiffness="0" damping="2" user="2.6169 4.2992 2.6 0"/>
@@ -610,6 +632,7 @@
                                       <geom class="rib" fromto="-0.045 -0.056 0.0082 -0.0005 -0.08 0.0057"/>
                                       <geom class="rib" fromto="-0.0005 -0.08 0.0057 0.052 -0.048 -0.0078"/>
                                       <geom class="rib" fromto="0.052 -0.048 -0.0078 0.065 -0.02 -0.0168"/>
+                                      <geom name="T2_cage" class="cage" type="mesh" mesh="T2"/>
                                       <geom class="bone" type="box" pos="0.07 0 -0.0368" size="0.006 0.015 0.025"/>
                                       <body name="clavicle_L" pos="0.075905 0.025 0.027229" quat="0.97237 0 -0.23345 0">
                                         <geom class="bonemesh" mesh="clavicle_L"/>
@@ -637,6 +660,9 @@
                                             <geom class="bone" type="capsule" fromto="0 0 0  0 0 -0.29" size="0.011"/>
                                             <geom class="mass" type="capsule" fromto="0 0 -0.02  0 0 -0.27" size="0.045" mass="1.9"/>
                                             <geom name="arm_L" class="flesh" material="flesh_l" type="ellipsoid" pos="-0.01 0 -0.15" size="0.045 0.045 0.13"/>
+                                            <!-- The upper arm meets the rib cage over its lower two thirds (near the shoulder it sits
+                                                 against the ribs anyway): bone hull to bone, ~3.5 cm of arm and chest flesh between. -->
+                                            <geom name="upperarm_L" class="limb_cage" type="capsule" fromto="-0.01 0 -0.10  -0.01 0 -0.27" size="0.035"/>
                                             <geom name="elbow_L" class="flesh" type="sphere" pos="-0.02 0 -0.29" size="0.025"/>
                                             <geom name="deltoid_L" class="flesh" material="flesh_l" type="sphere" pos="0 0.02 -0.03" size="0.045"/>
                                             <body name="forearm_L" pos="0 0 -0.29">
@@ -647,14 +673,14 @@
                                               <geom class="bone" type="capsule" fromto="0 0.012 0  0 0.02 -0.245" size="0.008"/>
                                               <geom class="bone" type="capsule" fromto="0 -0.012 0  0 -0.005 -0.245" size="0.008"/>
                                               <geom class="mass" type="capsule" fromto="0 0 -0.02  0 0 -0.23" size="0.035" mass="1.15"/>
-                                              <geom name="forearm_L" class="flesh" material="flesh_l" type="ellipsoid" pos="-0.005 0 -0.12" size="0.03 0.035 0.11"/>
+                                              <geom name="forearm_L" class="hand_flesh" material="flesh_l" type="ellipsoid" pos="-0.005 0 -0.12" size="0.03 0.035 0.11"/>
                                               <body name="hand_L" pos="0 0 -0.245">
                                                 <geom class="bonemesh" mesh="hand_L"/>
                                                 <joint name="wrist_flex_L" class="wrist" axis="0 -1 0" range="-85 80"/>
                                                 <joint name="wrist_dev_L" class="wrist" axis="1 0 0" range="-20 30"/>
                                                 <geom class="bone" type="box" pos="0 0 -0.08" size="0.012 0.042 0.085"/>
                                                 <geom class="mass" type="box" pos="0 0 -0.08" size="0.015 0.045 0.09" mass="0.45"/>
-                                                <geom name="hand_L" class="flesh" material="flesh_l" type="ellipsoid" pos="-0.005 0 -0.08" size="0.018 0.045 0.08"/>
+                                                <geom name="hand_L" class="hand_flesh" material="flesh_l" type="ellipsoid" pos="-0.005 0 -0.08" size="0.018 0.045 0.08"/>
                                                 <site name="palm_L" pos="0.01 0 -0.08" size="0.012"/>
                                               </body>
                                             </body>
@@ -687,6 +713,9 @@
                                             <geom class="bone" type="capsule" fromto="0 0 0  0 0 -0.29" size="0.011"/>
                                             <geom class="mass" type="capsule" fromto="0 0 -0.02  0 0 -0.27" size="0.045" mass="1.9"/>
                                             <geom name="arm_R" class="flesh" material="flesh_r" type="ellipsoid" pos="-0.01 0 -0.15" size="0.045 0.045 0.13"/>
+                                            <!-- The upper arm meets the rib cage over its lower two thirds (near the shoulder it sits
+                                                 against the ribs anyway): bone hull to bone, ~3.5 cm of arm and chest flesh between. -->
+                                            <geom name="upperarm_R" class="limb_cage" type="capsule" fromto="-0.01 0 -0.10  -0.01 0 -0.27" size="0.035"/>
                                             <geom name="elbow_R" class="flesh" type="sphere" pos="-0.02 0 -0.29" size="0.025"/>
                                             <geom name="deltoid_R" class="flesh" material="flesh_r" type="sphere" pos="0 -0.02 -0.03" size="0.045"/>
                                             <body name="forearm_R" pos="0 0 -0.29">
@@ -697,14 +726,14 @@
                                               <geom class="bone" type="capsule" fromto="0 -0.012 0  0 -0.02 -0.245" size="0.008"/>
                                               <geom class="bone" type="capsule" fromto="0 0.012 0  0 0.005 -0.245" size="0.008"/>
                                               <geom class="mass" type="capsule" fromto="0 0 -0.02  0 0 -0.23" size="0.035" mass="1.15"/>
-                                              <geom name="forearm_R" class="flesh" material="flesh_r" type="ellipsoid" pos="-0.005 0 -0.12" size="0.03 0.035 0.11"/>
+                                              <geom name="forearm_R" class="hand_flesh" material="flesh_r" type="ellipsoid" pos="-0.005 0 -0.12" size="0.03 0.035 0.11"/>
                                               <body name="hand_R" pos="0 0 -0.245">
                                                 <geom class="bonemesh" mesh="hand_R"/>
                                                 <joint name="wrist_flex_R" class="wrist" axis="0 -1 0" range="-85 80"/>
                                                 <joint name="wrist_dev_R" class="wrist" axis="-1 0 0" range="-20 30"/>
                                                 <geom class="bone" type="box" pos="0 0 -0.08" size="0.012 0.042 0.085"/>
                                                 <geom class="mass" type="box" pos="0 0 -0.08" size="0.015 0.045 0.09" mass="0.45"/>
-                                                <geom name="hand_R" class="flesh" material="flesh_r" type="ellipsoid" pos="-0.005 0 -0.08" size="0.018 0.045 0.08"/>
+                                                <geom name="hand_R" class="hand_flesh" material="flesh_r" type="ellipsoid" pos="-0.005 0 -0.08" size="0.018 0.045 0.08"/>
                                                 <site name="palm_R" pos="0.01 0 -0.08" size="0.012"/>
                                               </body>
                                             </body>
@@ -730,6 +759,7 @@
                                         <geom class="rib" fromto="-0.045 -0.047 0.0064 -0.005 -0.06 0.0064"/>
                                         <geom class="rib" fromto="-0.005 -0.06 0.0064 0.04 -0.036 -0.0026"/>
                                         <geom class="rib" fromto="0.04 -0.036 -0.0026 0.05 -0.02 -0.0086"/>
+                                        <geom name="T1_cage" class="cage" type="mesh" mesh="T1"/>
                                         <body name="C7" pos="0 0 0.019" quat="0.99985 0 -0.017452 0">
                                           <geom class="bonemesh" mesh="C7"/>
                                           <joint name="C7_T1_bend" axis="0 1 0" range="-3 4" stiffness="0" damping="0.4" user="0.26917 0.26291 2.5 0"/>
@@ -814,7 +844,8 @@
                                                              on the floor. It is too wide at the sides (skull 7 cm, sphere 11 cm), so on a pillow the
                                                              head rests on its true outline instead: 11 cm to the back and top, 8 cm to the sides. A
                                                              narrower outline on the floor would let a face-up head roll to one side and stay there.
-                                                             Contact bits: 4 = floor and chair only, 2 = pillow only (other flesh, 1, touches all). -->
+                                                             Contact bits: 4 = floor and chair only, 2 = pillow only, 8 = rib cage (the arms
+                                                             hands only); other flesh, 1, touches all props. -->
                                                         <geom name="occiput" class="flesh" type="sphere" pos="0.02 0 0.04" size="0.11" contype="4"/>
                                                         <geom name="head_side" class="flesh" type="ellipsoid" pos="0.02 0 0.04" size="0.11 0.08 0.11" contype="2"/>
                                                         <site name="forehead" pos="0.1 0 0.08" size="0.012"/>

@@ -36,16 +36,9 @@
       "say": "Lift the right arm and take it back, open, toward the ceiling and behind you, letting the chest turn. Come back.",
       "moves": [
         {
-          "move": "arm_raise",
+          "move": "arm_open",
           "side": "right",
-          "amount": 60,
-          "point": "none",
-          "toward": "none"
-        },
-        {
-          "move": "arm_out",
-          "side": "right",
-          "amount": 60,
+          "amount": 160,
           "point": "none",
           "toward": "none"
         },
