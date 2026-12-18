@@ -163,6 +163,35 @@ About 70 kg and 1.76 m, 44 rigid segments, 118 joints.
 Not modelled: muscles (by design), discs that compress, breathing, the shoulder blade gliding
 over the ribs.
 
+## A personal movement twin (experimental, branch `digital-twin`)
+
+The same body, fitted to one person from two phone videos, then following how they move: to
+show a person their own movement, find where it costs more than it needs to, and compare
+before and after a class. `docs/twin-protocol.md` says how to film; `docs/twin-evaluation.md`
+says how well each step works against motion capture with a known answer.
+
+```bash
+# 2D landmarks in each video (MediaPipe runs in its own environment: it needs numpy < 2)
+uv run --no-project --python 3.12 --with mediapipe==0.10.18 --with "opencv-python-headless<4.11" \
+    python tools/detect_video.py left.mp4 -o left.npz
+# build the twin from two or more calibrated cameras, follow the movement, estimate the effort
+uv run movesim twin fit --landmarks left.npz right.npz --calibration cams.toml --height 1.72 --mass 64 -o out/twin/before
+uv run movesim twin compare out/twin/before out/twin/after
+# try it without video: a CMU motion-capture clip filmed by two simulated phones
+uv run movesim twin cmu clip_skeleton.glb -o out/twin/cmu-86 [--restrict 0.8]
+```
+
+The steps: triangulate and smooth the points (`twin/multiview.py`); measure the person's segment
+lengths and scale the reference body to them, with their weight (`twin/personalize.py`); follow
+the points with the twin, the passive tissue sharing out what the camera can't see, such as how a
+bend spreads over the vertebrae (`twin/track.py`); joint moments and work by inverse dynamics, the
+floor's share spread over the soles (`twin/dynamics.py`); ranges of motion and the before/after
+report (`twin/metrics.py`, `twin/session.py`). Each session also goes to the web player as a hidden
+recording, `player.html?lesson=test-twin-<name>`, with the bones stretched to the person.
+
+The evaluation: `uv run python -m movesim.twin.evaluate --cmu DIR --pose2sim DIR` (the data
+sources are in its docstring).
+
 ## Files
 
 - `src/movesim/build_model.py`: the anatomy tables and the model builder. Edit here, then

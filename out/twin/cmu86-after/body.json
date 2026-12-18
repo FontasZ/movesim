@@ -1,0 +1,27 @@
+{
+  "lengths": {
+    "thigh": 0.468635913448451,
+    "shank": 0.45391886701904904,
+    "upper_arm": 0.33157081411551825,
+    "forearm": 0.1880754991960464,
+    "pelvis_width": 0.16908992607578027,
+    "shoulder_width": 0.3576835652718853,
+    "trunk": 0.5240039719231181,
+    "foot": 0.12451137337332255,
+    "neck": 0.12142061746807384
+  },
+  "height": null,
+  "mass": 70.0,
+  "source": "joint_centres",
+  "factors": {
+    "thigh": 1.0188,
+    "shank": 1.1348,
+    "foot": 0.9578,
+    "upper_arm": 1.1433,
+    "forearm": 0.7677,
+    "pelvis_width": 1.02,
+    "shoulder_width": 1.0187,
+    "trunk": 1.0361,
+    "neck": 0.3885
+  }
+}

@@ -1,0 +1,48 @@
+{
+ "title": "Pose2Sim demo, two of the four lab cameras (MediaPipe)",
+ "seconds": 1.67,
+ "lengths_cm": {
+  "thigh": 40.3,
+  "shank": 36.9,
+  "upper_arm": 28.0,
+  "forearm": 25.4,
+  "pelvis_width": 18.3,
+  "shoulder_width": 31.7,
+  "trunk": 51.3,
+  "foot": 18.1,
+  "neck": 20.3
+ },
+ "twin_height_m": 1.655,
+ "mass_kg": 70.2,
+ "fit_residual_mm": 16.9,
+ "rom_deg": {
+  "knee_L": 41.7,
+  "hip_L": 42.1,
+  "shoulder_L": 71.6,
+  "elbow_L": 63.2,
+  "knee_R": 39.1,
+  "hip_R": 50.5,
+  "shoulder_R": 62.0,
+  "elbow_R": 56.0,
+  "trunk_lean": 40.8,
+  "trunk_turn": 27.8,
+  "trunk_side": 25.8
+ },
+ "work_J": {
+  "hips_L": 82.2,
+  "knees_L": 35.9,
+  "ankles_L": 27.8,
+  "hips_R": 131.6,
+  "knees_R": 20.0,
+  "ankles_R": 44.4,
+  "spine": 26.4,
+  "shoulders_L": 14.6,
+  "arms_L": 4.1,
+  "shoulders_R": 36.5,
+  "arms_R": 4.7,
+  "neck": 4.8
+ },
+ "work_per_minute_J": 15587.5,
+ "squats": [],
+ "warnings": []
+}

@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 .env
 MUJOCO_LOG.TXT
+out/twin/eval/clips/

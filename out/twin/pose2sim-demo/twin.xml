@@ -1,0 +1,821 @@
+<mujoco model="movesim-skeleton">
+  <compiler angle="radian" meshdir="../../../model"/>
+
+  <option timestep="0.001" impratio="10" integrator="implicitfast" cone="elliptic" noslip_iterations="5"/>
+
+  <size nuser_jnt="4"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.25 0.25 0.25" specular="0 0 0"/>
+  </visual>
+
+  <default>
+    <joint armature="0.01" limited="true"/>
+    <geom contype="0" conaffinity="0" density="0"/>
+    <default class="bone">
+      <geom group="4" material="bone"/>
+      <default class="rib">
+        <geom size="0.004 0 0" type="capsule"/>
+      </default>
+    </default>
+    <default class="flesh">
+      <geom contype="1" group="1" friction="0.9 0.01 0.001" solimp="0.6 0.95 0.02" material="flesh"/>
+      <default class="hand_flesh">
+        <geom contype="9"/>
+      </default>
+      <default class="sole">
+        <geom condim="4" friction="1.2 0.02"/>
+      </default>
+    </default>
+    <default class="bonemesh">
+      <geom type="mesh" material="bone"/>
+    </default>
+    <default class="mass">
+      <geom group="3" rgba="0.5 0.5 0.5 0.1"/>
+    </default>
+    <default class="limb_cage">
+      <geom contype="8" group="3" friction="0.9 0.01 0.001" solimp="0.6 0.95 0.02" rgba="0.5 0.5 0.5 0.1"/>
+    </default>
+    <default class="cage">
+      <geom conaffinity="8" group="3" friction="0.9 0.01 0.001" solimp="0.6 0.95 0.02" rgba="0.5 0.5 0.5 0.1"/>
+    </default>
+    <default class="hip">
+      <joint stiffness="60" damping="5" user="1.5719 1.5719 3 0.5"/>
+    </default>
+    <default class="hip_turn">
+      <joint stiffness="16" damping="5" user="1.5719 1.5719 3 0.5"/>
+    </default>
+    <default class="knee">
+      <joint stiffness="30" damping="3" user="1.0479 1.0479 3 0.5"/>
+    </default>
+    <default class="tibia_rot">
+      <joint stiffness="10" damping="1" user="0.41917 0.41917 3 0.5"/>
+    </default>
+    <default class="ankle">
+      <joint stiffness="10" damping="1" user="0.78594 0.78594 3 0.5"/>
+    </default>
+    <default class="toes">
+      <joint stiffness="2" damping="0.2" user="0.15719 0.15719 3 0.5"/>
+    </default>
+    <default class="girdle">
+      <joint stiffness="20" damping="1" user="0.41917 0.41917 3 0.5"/>
+    </default>
+    <default class="girdle_ac">
+      <joint stiffness="30" damping="1" user="0.41917 0.41917 3 0.5"/>
+    </default>
+    <default class="shoulder">
+      <joint stiffness="5" damping="1" user="0.52396 0.52396 3 0.5"/>
+    </default>
+    <default class="elbow">
+      <joint stiffness="2" damping="0.5" user="0.41917 0.41917 3 0.5"/>
+    </default>
+    <default class="forearm">
+      <joint stiffness="1" damping="0.2" user="0.15719 0.15719 3 0.5"/>
+    </default>
+    <default class="wrist">
+      <joint stiffness="1" damping="0.2" user="0.20958 0.20958 3 0.5"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="2d" colorspace="auto" name="grid" builtin="checker" rgb1="0.82 0.8 0.76" rgb2="0.76 0.74 0.7" width="300" height="300"/>
+    <material name="floor" texture="grid" texrepeat="8 8"/>
+    <material name="bone" rgba="0.93 0.9 0.82 1"/>
+    <material name="flesh" rgba="0.8 0.55 0.45 0.25"/>
+    <material name="flesh_l" rgba="0.35 0.55 0.85 0.3"/>
+    <material name="flesh_r" rgba="0.85 0.45 0.35 0.3"/>
+    <material name="hand" rgba="0.2 0.7 0.3 0.6"/>
+    <mesh name="C1" content_type="model/stl" file="meshes/C1.stl" scale="0.86264 0.86264 0.86264" inertia="shell"/>
+    <mesh name="C2" content_type="model/stl" file="meshes/C2.stl" scale="0.86264 0.86264 0.86264" inertia="shell"/>
+    <mesh name="C3" content_type="model/stl" file="meshes/C3.stl" scale="0.86264 0.86264 0.86264" inertia="shell"/>
+    <mesh name="C4" content_type="model/stl" file="meshes/C4.stl" scale="0.86264 0.86264 0.86264" inertia="shell"/>
+    <mesh name="C5" content_type="model/stl" file="meshes/C5.stl" scale="0.86264 0.86264 0.86264" inertia="shell"/>
+    <mesh name="C6" content_type="model/stl" file="meshes/C6.stl" scale="0.86264 0.86264 0.86264" inertia="shell"/>
+    <mesh name="C7" content_type="model/stl" file="meshes/C7.stl" scale="0.86264 0.86264 0.86264" inertia="shell"/>
+    <mesh name="L1" content_type="model/stl" file="meshes/L1.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="L2" content_type="model/stl" file="meshes/L2.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="L3" content_type="model/stl" file="meshes/L3.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="L4" content_type="model/stl" file="meshes/L4.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="L5" content_type="model/stl" file="meshes/L5.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="T1" content_type="model/stl" file="meshes/T1.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="T10" content_type="model/stl" file="meshes/T10.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="T11" content_type="model/stl" file="meshes/T11.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="T12" content_type="model/stl" file="meshes/T12.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="T2" content_type="model/stl" file="meshes/T2.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="T3" content_type="model/stl" file="meshes/T3.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="T4" content_type="model/stl" file="meshes/T4.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="T5" content_type="model/stl" file="meshes/T5.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="T6" content_type="model/stl" file="meshes/T6.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="T7" content_type="model/stl" file="meshes/T7.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="T8" content_type="model/stl" file="meshes/T8.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="T9" content_type="model/stl" file="meshes/T9.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="clavicle_L" content_type="model/stl" file="meshes/clavicle_L.stl" scale="1.03013 0.911873 1.03013" inertia="shell"/>
+    <mesh name="clavicle_R" content_type="model/stl" file="meshes/clavicle_R.stl" scale="1.03013 0.911873 1.03013" inertia="shell"/>
+    <mesh name="foot_L" content_type="model/stl" file="meshes/foot_L.stl" scale="1.00073 1.00073 1.00073" inertia="shell"/>
+    <mesh name="foot_R" content_type="model/stl" file="meshes/foot_R.stl" scale="1.00073 1.00073 1.00073" inertia="shell"/>
+    <mesh name="forearm_L" content_type="model/stl" file="meshes/forearm_L.stl" scale="1 1 1.03534" inertia="shell"/>
+    <mesh name="forearm_R" content_type="model/stl" file="meshes/forearm_R.stl" scale="1 1 1.03534" inertia="shell"/>
+    <mesh name="hand_L" content_type="model/stl" file="meshes/hand_L.stl" scale="1.03534 1.03534 1.03534" inertia="shell"/>
+    <mesh name="hand_R" content_type="model/stl" file="meshes/hand_R.stl" scale="1.03534 1.03534 1.03534" inertia="shell"/>
+    <mesh name="humerus_L" content_type="model/stl" file="meshes/humerus_L.stl" scale="1 1 0.966979" inertia="shell"/>
+    <mesh name="humerus_R" content_type="model/stl" file="meshes/humerus_R.stl" scale="1 1 0.966979" inertia="shell"/>
+    <mesh name="pelvis" content_type="model/stl" file="meshes/pelvis.stl" scale="1.03013 0.769247 1.03013" inertia="shell"/>
+    <mesh name="scapula_L" content_type="model/stl" file="meshes/scapula_L.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="scapula_R" content_type="model/stl" file="meshes/scapula_R.stl" scale="1.03013 1.03013 1.03013" inertia="shell"/>
+    <mesh name="shin_L" content_type="model/stl" file="meshes/shin_L.stl" scale="1 1 0.92306" inertia="shell"/>
+    <mesh name="shin_R" content_type="model/stl" file="meshes/shin_R.stl" scale="1 1 0.92306" inertia="shell"/>
+    <mesh name="skull" content_type="model/stl" file="meshes/skull.stl" scale="0.86264 0.86264 0.86264" inertia="shell"/>
+    <mesh name="thigh_L" content_type="model/stl" file="meshes/thigh_L.stl" scale="1 1 0.854433" inertia="shell"/>
+    <mesh name="thigh_R" content_type="model/stl" file="meshes/thigh_R.stl" scale="1 1 0.854433" inertia="shell"/>
+    <mesh name="toes_L" content_type="model/stl" file="meshes/toes_L.stl" scale="1.00073 1.00073 1.00073" inertia="shell"/>
+    <mesh name="toes_R" content_type="model/stl" file="meshes/toes_R.stl" scale="1.00073 1.00073 1.00073" inertia="shell"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="3 3 0.05" type="plane" conaffinity="5" friction="0.9 0.01 0.001" material="floor"/>
+    <light name="key" pos="0.6 -1.2 2.5" dir="-0.17609 0.440225 -0.880451" diffuse="0.45 0.45 0.45" specular="0.1 0.1 0.1"/>
+    <body name="pelvis" pos="0 0 0.12" quat="0 0.707107 0 0.707107">
+      <joint name="pelvis" type="free" armature="0"/>
+      <geom class="bonemesh" quat="1 0 0 0" mesh="pelvis"/>
+      <geom class="mass" size="0.103013 0.123079 0.103013" pos="0 0 -0.0618076" type="ellipsoid" mass="6.5"/>
+      <geom class="bone" size="0.0205607 0.042056 0.0607476" pos="-0.0463557 0 -0.0515064" quat="0.976296 0 -0.21644 0" type="ellipsoid"/>
+      <geom class="bone" size="0.0186916 0.0607476 0.0700934" pos="-0.0103013 0.0576935 -0.0206025" quat="0.965926 0 0 -0.258819" type="ellipsoid"/>
+      <geom class="bone" size="0.0186916 0.0607476 0.0700934" pos="-0.0103013 -0.0576935 -0.0206025" quat="0.965926 0 0 0.258819" type="ellipsoid"/>
+      <geom class="bone" size="0.00934578 0.0370739" pos="0.0592323 0.0403854 -0.123615" quat="0.881963 -0.382297 -0.275665 0" type="capsule"/>
+      <geom class="bone" size="0.00934578 0.0370739" pos="0.0592323 -0.0403854 -0.123615" quat="0.881963 0.382297 -0.275665 0" type="capsule"/>
+      <geom class="bone" size="0.0112149 0.0153849" pos="0.0772595 0 -0.144218" quat="0.707107 -0.707107 0 0" type="capsule"/>
+      <geom class="bone" size="0.0261682" pos="0.0278134 0.065386 -0.104043" rgba="0.93 0.9 0.82 0.4"/>
+      <geom class="bone" size="0.0261682" pos="0.0278134 -0.065386 -0.104043" rgba="0.93 0.9 0.82 0.4"/>
+      <geom name="sacrum" class="flesh" size="0.0412051 0.0307699 0.0618076" pos="-0.0618076 0 -0.0515064" type="ellipsoid"/>
+      <geom name="glute_L" class="flesh" size="0.0669583 0.0538473 0.0875608" pos="-0.0412051 0.0538473 -0.103013" type="ellipsoid" material="flesh_l"/>
+      <geom name="glute_R" class="flesh" size="0.0669583 0.0538473 0.0875608" pos="-0.0412051 -0.0538473 -0.103013" type="ellipsoid" material="flesh_r"/>
+      <site name="asis_L" size="0.012" pos="0.0721089 0.0846171 -0.0309038"/>
+      <site name="asis_R" size="0.012" pos="0.0721089 -0.0846171 -0.0309038"/>
+      <site name="pubis" size="0.012" pos="0.0772595 0 -0.144218"/>
+      <body name="thigh_L" pos="0.0103013 0.0615397 -0.103013">
+        <joint name="hip_flex_L" class="hip" range="-0.349066 2.18166" axis="0 -1 0"/>
+        <joint name="hip_abd_L" class="hip_turn" range="-0.523599 0.785398" axis="1 0 0"/>
+        <joint name="hip_inrot_L" class="hip_turn" range="-0.785398 0.698132" axis="0 0 -1"/>
+        <geom class="bonemesh" pos="0 0 0" quat="1 0 0 0" mesh="thigh_L"/>
+        <geom class="bone" size="0.0227739"/>
+        <geom class="bone" size="0.0142337 0.196519" pos="0 0 -0.196519" type="capsule"/>
+        <geom class="bone" size="0.0189782 0.025" pos="0 0 -0.384495" quat="0.707107 0.707107 0 0" type="capsule"/>
+        <geom class="mass" size="0.0664238 0.170887" pos="0 0 -0.196519" type="capsule" mass="10"/>
+        <geom name="thigh_L" class="flesh" size="0.075 0.075 0.179431" pos="0 0 -0.196519" type="ellipsoid" material="flesh_l"/>
+        <site name="knee_L" size="0.015" pos="0.03 0 -0.393039"/>
+        <site name="lm_hip_L" size="0.012" pos="0 0.03 0.00854433" group="2" rgba="0.9 0.3 0.2 1"/>
+        <body name="shin_L" pos="0 0 -0.393039">
+          <joint name="knee_L" class="knee" range="0 2.61799" springref="0.0872665" axis="0 1 0"/>
+          <joint name="tibia_rot_L" class="tibia_rot" range="-0.436332 0.436332"/>
+          <geom class="bonemesh" quat="1 0 0 0" mesh="shin_L"/>
+          <geom class="bone" size="0.0136313 0.184612" pos="0 0 -0.184612" type="capsule"/>
+          <geom class="bone" size="0.00584199 0.170766" pos="0 0.03 -0.189227" type="capsule"/>
+          <geom class="bone" size="0.0194733" pos="0.035 0 0.0092306"/>
+          <geom class="mass" size="0.0486833 0.152305" pos="0 0 -0.179997" type="capsule" mass="3"/>
+          <geom name="calf_L" class="flesh" size="0.05 0.05 0.138459" pos="-0.015 0 -0.138459" type="ellipsoid" material="flesh_l"/>
+          <geom name="malleolus_L" class="flesh" size="0.0243416" pos="0 0.03 -0.369224"/>
+          <site name="lm_knee_L" size="0.012" group="2" rgba="0.9 0.3 0.2 1"/>
+          <body name="foot_L" pos="0 0 -0.369224">
+            <joint name="ankle_L" class="ankle" range="-0.436332 0.872665" axis="-0.100009 0.985086 -0.140012"/>
+            <joint name="subtalar_L" class="ankle" range="-0.436332 0.261799" pos="-0.0100073 0 -0.030022" axis="0.684165 -0.29007 0.669162"/>
+            <geom class="bonemesh" pos="0 0 0" quat="1 0 0 0" mesh="foot_L"/>
+            <geom class="bone" size="0.0850624 0.0350257 0.0200147" pos="0.0350257 0 -0.045033" type="box"/>
+            <geom class="mass" size="0.0850624 0.0400294 0.030022" pos="0.0350257 0 -0.0400294" type="box" mass="0.85"/>
+            <geom name="heel_L" class="sole" size="0.030022" pos="-0.045033 0 -0.045033"/>
+            <geom name="met1_L" class="sole" size="0.015011" pos="0.120088 -0.030022 -0.0600441"/>
+            <geom name="met5_L" class="sole" size="0.015011" pos="0.100073 0.0350257 -0.0600441"/>
+            <geom name="midfoot_L" class="sole" size="0.015011" pos="0.030022 0.0350257 -0.0600441"/>
+            <site name="ankle_L" size="0.012"/>
+            <site name="lm_ankle_L" size="0.012" group="2" rgba="0.9 0.3 0.2 1"/>
+            <site name="lm_heel_L" size="0.012" pos="-0.0600441 0 -0.0600441" group="2" rgba="0.9 0.3 0.2 1"/>
+            <body name="toes_L" pos="0.120088 0 -0.0500367">
+              <joint name="toes_L" class="toes" range="-1.0472 0.523599" axis="0 1 0"/>
+              <geom class="bonemesh" quat="1 0 0 0" mesh="toes_L"/>
+              <geom class="bone" size="0.030022 0.0350257 0.00800587" pos="0.0250184 0 -0.0100073" type="box"/>
+              <geom class="mass" size="0.030022 0.0400294 0.0120088" pos="0.0250184 0 -0.0100073" type="box" mass="0.1"/>
+              <geom name="bigtoe_L" class="sole" size="0.0100073" pos="0.0500367 -0.0200147 -0.015011"/>
+              <geom name="smalltoes_L" class="sole" size="0.0100073" pos="0.0350257 0.0200147 -0.015011"/>
+              <site name="toes_L" size="0.012" pos="0.0400294 0 0"/>
+              <site name="lm_toe_L" size="0.012" pos="0.0500367 -0.0100073 -0.0100073" group="2" rgba="0.9 0.3 0.2 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="thigh_R" pos="0.0103013 -0.0615397 -0.103013">
+        <joint name="hip_flex_R" class="hip" range="-0.349066 2.18166" axis="0 -1 0"/>
+        <joint name="hip_abd_R" class="hip_turn" range="-0.523599 0.785398" axis="-1 0 0"/>
+        <joint name="hip_inrot_R" class="hip_turn" range="-0.785398 0.698132"/>
+        <geom class="bonemesh" mesh="thigh_R"/>
+        <geom class="bone" size="0.0227739"/>
+        <geom class="bone" size="0.0142337 0.196519" pos="0 0 -0.196519" type="capsule"/>
+        <geom class="bone" size="0.0189782 0.025" pos="0 0 -0.384495" quat="0.707107 0.707107 0 0" type="capsule"/>
+        <geom class="mass" size="0.0664238 0.170887" pos="0 0 -0.196519" type="capsule" mass="10"/>
+        <geom name="thigh_R" class="flesh" size="0.075 0.075 0.179431" pos="0 0 -0.196519" type="ellipsoid" material="flesh_r"/>
+        <site name="knee_R" size="0.015" pos="0.03 0 -0.393039"/>
+        <site name="lm_hip_R" size="0.012" pos="0 -0.03 0.00854433" group="2" rgba="0.9 0.3 0.2 1"/>
+        <body name="shin_R" pos="0 0 -0.393039">
+          <joint name="knee_R" class="knee" range="0 2.61799" springref="0.0872665" axis="0 1 0"/>
+          <joint name="tibia_rot_R" class="tibia_rot" range="-0.436332 0.436332" axis="0 0 -1"/>
+          <geom class="bonemesh" mesh="shin_R"/>
+          <geom class="bone" size="0.0136313 0.184612" pos="0 0 -0.184612" type="capsule"/>
+          <geom class="bone" size="0.00584199 0.170766" pos="0 -0.03 -0.189227" type="capsule"/>
+          <geom class="bone" size="0.0194733" pos="0.035 0 0.0092306"/>
+          <geom class="mass" size="0.0486833 0.152305" pos="0 0 -0.179997" type="capsule" mass="3"/>
+          <geom name="calf_R" class="flesh" size="0.05 0.05 0.138459" pos="-0.015 0 -0.138459" type="ellipsoid" material="flesh_r"/>
+          <geom name="malleolus_R" class="flesh" size="0.0243416" pos="0 -0.03 -0.369224"/>
+          <site name="lm_knee_R" size="0.012" group="2" rgba="0.9 0.3 0.2 1"/>
+          <body name="foot_R" pos="0 0 -0.369224">
+            <joint name="ankle_R" class="ankle" range="-0.436332 0.872665" axis="0.100009 0.985086 0.140012"/>
+            <joint name="subtalar_R" class="ankle" range="-0.436332 0.261799" pos="-0.0100073 0 -0.030022" axis="-0.684165 -0.29007 -0.669162"/>
+            <geom class="bonemesh" pos="0 0 0" quat="1 0 0 0" mesh="foot_R"/>
+            <geom class="bone" size="0.0850624 0.0350257 0.0200147" pos="0.0350257 0 -0.045033" type="box"/>
+            <geom class="mass" size="0.0850624 0.0400294 0.030022" pos="0.0350257 0 -0.0400294" type="box" mass="0.85"/>
+            <geom name="heel_R" class="sole" size="0.030022" pos="-0.045033 0 -0.045033"/>
+            <geom name="met1_R" class="sole" size="0.015011" pos="0.120088 0.030022 -0.0600441"/>
+            <geom name="met5_R" class="sole" size="0.015011" pos="0.100073 -0.0350257 -0.0600441"/>
+            <geom name="midfoot_R" class="sole" size="0.015011" pos="0.030022 -0.0350257 -0.0600441"/>
+            <site name="ankle_R" size="0.012"/>
+            <site name="lm_ankle_R" size="0.012" group="2" rgba="0.9 0.3 0.2 1"/>
+            <site name="lm_heel_R" size="0.012" pos="-0.0600441 0 -0.0600441" group="2" rgba="0.9 0.3 0.2 1"/>
+            <body name="toes_R" pos="0.120088 0 -0.0500367">
+              <joint name="toes_R" class="toes" range="-1.0472 0.523599" axis="0 1 0"/>
+              <geom class="bonemesh" quat="1 0 0 0" mesh="toes_R"/>
+              <geom class="bone" size="0.030022 0.0350257 0.00800587" pos="0.0250184 0 -0.0100073" type="box"/>
+              <geom class="mass" size="0.030022 0.0400294 0.0120088" pos="0.0250184 0 -0.0100073" type="box" mass="0.1"/>
+              <geom name="bigtoe_R" class="sole" size="0.0100073" pos="0.0500367 0.0200147 -0.015011"/>
+              <geom name="smalltoes_R" class="sole" size="0.0100073" pos="0.0350257 -0.0200147 -0.015011"/>
+              <site name="toes_R" size="0.012" pos="0.0400294 0 0"/>
+              <site name="lm_toe_R" size="0.012" pos="0.0500367 0.0100073 -0.0100073" group="2" rgba="0.9 0.3 0.2 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="L5" quat="0.983254 0 0.182241 0">
+        <joint name="L5_S1_bend" range="-0.122173 0.174533" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+        <joint name="L5_S1_side" range="-0.0523599 0.0523599" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+        <joint name="L5_S1_twist" range="-0.0349066 0.0349066" damping="2" user="0.60086 0.60086 2.33 0"/>
+        <geom class="bonemesh" quat="1 0 0 0" mesh="L5"/>
+        <geom class="bone" size="0.0247231 0.0144836" pos="0 0 0.0171516" type="cylinder"/>
+        <geom class="bone" size="0.00515064 0.0263489" pos="-0.0509913 0 0.0150914" quat="0.734231 0 0.678899 0" type="capsule"/>
+        <geom class="bone" size="0.00412051 0.0412051" pos="-0.0247231 0 0.0171516" quat="0.707107 0.707107 0 0" type="capsule"/>
+        <geom class="mass" size="0.0927114 0.133917 0.0190574" pos="0.0515064 0 0.0190574" type="ellipsoid" mass="0.65"/>
+        <geom name="L5_back_L" class="flesh" size="0.0329641 0.0360545 0.0211176" pos="-0.0721089 0.0360545 0.0190574" type="ellipsoid" material="flesh_l"/>
+        <geom name="L5_back_R" class="flesh" size="0.0329641 0.0360545 0.0211176" pos="-0.0721089 -0.0360545 0.0190574" type="ellipsoid" material="flesh_r"/>
+        <body name="L4" pos="0 0 0.0381147" quat="0.996195 0 -0.0871564 0">
+          <joint name="L4_L5_bend" range="-0.10472 0.174533" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+          <joint name="L4_L5_side" range="-0.10472 0.10472" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+          <joint name="L4_L5_twist" range="-0.0349066 0.0349066" damping="2" user="0.60086 0.60086 2.33 0"/>
+          <geom class="bonemesh" quat="1 0 0 0" mesh="L4"/>
+          <geom class="bone" size="0.0247231 0.0129178" pos="0 0 0.0152974" type="cylinder"/>
+          <geom class="bone" size="0.00515064 0.0263489" pos="-0.0509913 0 0.0132371" quat="0.734231 0 0.678899 0" type="capsule"/>
+          <geom class="bone" size="0.00412051 0.0412051" pos="-0.0247231 0 0.0152974" quat="0.707107 0.707107 0 0" type="capsule"/>
+          <geom class="mass" size="0.0927114 0.133917 0.0169971" pos="0.0515064 0 0.0169971" type="ellipsoid" mass="0.65"/>
+          <geom name="L4_back_L" class="flesh" size="0.0329641 0.0360545 0.0190574" pos="-0.0721089 0.0360545 0.0169971" type="ellipsoid" material="flesh_l"/>
+          <geom name="L4_back_R" class="flesh" size="0.0329641 0.0360545 0.0190574" pos="-0.0721089 -0.0360545 0.0169971" type="ellipsoid" material="flesh_r"/>
+          <body name="L3" pos="0 0 0.0339942" quat="0.998135 0 -0.0610493 0">
+            <joint name="L3_L4_bend" range="-0.10472 0.15708" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+            <joint name="L3_L4_side" range="-0.139626 0.139626" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+            <joint name="L3_L4_twist" range="-0.0349066 0.0349066" damping="2" user="0.60086 0.60086 2.33 0"/>
+            <geom class="bonemesh" quat="1 0 0 0" mesh="L3"/>
+            <geom class="bone" size="0.0247231 0.0140921" pos="0 0 0.0166881" type="cylinder"/>
+            <geom class="bone" size="0.00515064 0.0263489" pos="-0.0509913 0 0.0146278" quat="0.734231 0 0.678899 0" type="capsule"/>
+            <geom class="bone" size="0.00412051 0.0412051" pos="-0.0247231 0 0.0166881" quat="0.707107 0.707107 0 0" type="capsule"/>
+            <geom class="mass" size="0.0927114 0.133917 0.0185423" pos="0.0515064 0 0.0185423" type="ellipsoid" mass="1.4"/>
+            <geom name="L3_back_L" class="flesh" size="0.0329641 0.0360545 0.0206025" pos="-0.0721089 0.0360545 0.0185423" type="ellipsoid" material="flesh_l"/>
+            <geom name="L3_back_R" class="flesh" size="0.0329641 0.0360545 0.0206025" pos="-0.0721089 -0.0360545 0.0185423" type="ellipsoid" material="flesh_r"/>
+            <body name="L2" pos="0 0 0.0370846" quat="0.999048 0 -0.0436189 0">
+              <joint name="L2_L3_bend" range="-0.0872665 0.15708" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+              <joint name="L2_L3_side" range="-0.10472 0.10472" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+              <joint name="L2_L3_twist" range="-0.0349066 0.0349066" damping="2" user="0.60086 0.60086 2.33 0"/>
+              <geom class="bonemesh" quat="1 0 0 0" mesh="L2"/>
+              <geom class="bone" size="0.0247231 0.0129178" pos="0 0 0.0152974" type="cylinder"/>
+              <geom class="bone" size="0.00515064 0.0263489" pos="-0.0509913 0 0.0132371" quat="0.734231 0 0.678899 0" type="capsule"/>
+              <geom class="bone" size="0.00412051 0.0412051" pos="-0.0247231 0 0.0152974" quat="0.707107 0.707107 0 0" type="capsule"/>
+              <geom class="mass" size="0.0927114 0.133917 0.0169971" pos="0.0515064 0 0.0169971" type="ellipsoid" mass="1.4"/>
+              <geom name="L2_back_L" class="flesh" size="0.0329641 0.0360545 0.0190574" pos="-0.0721089 0.0360545 0.0169971" type="ellipsoid" material="flesh_l"/>
+              <geom name="L2_back_R" class="flesh" size="0.0329641 0.0360545 0.0190574" pos="-0.0721089 -0.0360545 0.0169971" type="ellipsoid" material="flesh_r"/>
+              <body name="L1" pos="0 0 0.0339942" quat="0.999391 0 -0.034899 0">
+                <joint name="L1_L2_bend" range="-0.0698132 0.139626" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                <joint name="L1_L2_side" range="-0.10472 0.10472" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                <joint name="L1_L2_twist" range="-0.0349066 0.0349066" damping="2" user="0.60086 0.60086 2.33 0"/>
+                <geom class="bonemesh" quat="1 0 0 0" mesh="L1"/>
+                <geom class="bone" size="0.0247231 0.0121349" pos="0 0 0.0143703" type="cylinder"/>
+                <geom class="bone" size="0.00515064 0.0263489" pos="-0.0509913 0 0.01231" quat="0.734231 0 0.678899 0" type="capsule"/>
+                <geom class="bone" size="0.00412051 0.0412051" pos="-0.0247231 0 0.0143703" quat="0.707107 0.707107 0 0" type="capsule"/>
+                <geom class="mass" size="0.0927114 0.133917 0.015967" pos="0.0515064 0 0.015967" type="ellipsoid" mass="1.4"/>
+                <geom name="L1_back_L" class="flesh" size="0.0329641 0.0360545 0.0180272" pos="-0.0721089 0.0360545 0.015967" type="ellipsoid" material="flesh_l"/>
+                <geom name="L1_back_R" class="flesh" size="0.0329641 0.0360545 0.0180272" pos="-0.0721089 -0.0360545 0.015967" type="ellipsoid" material="flesh_r"/>
+                <body name="T12" pos="0 0 0.0319339">
+                  <joint name="T12_L1_bend" range="-0.0698132 0.139626" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                  <joint name="T12_L1_side" range="-0.139626 0.139626" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                  <joint name="T12_L1_twist" range="-0.0349066 0.0349066" damping="2" user="0.60086 0.60086 2.33 0"/>
+                  <geom class="bonemesh" quat="1 0 0 0" mesh="T12"/>
+                  <geom class="bone" size="0.0216327 0.0129178" pos="0 0 0.0152974" type="cylinder"/>
+                  <geom class="bone" size="0.00515064 0.0278896" pos="-0.0494461 0 0.0132371" quat="0.732759 0 0.680488 0" type="capsule"/>
+                  <geom class="bone" size="0.00412051 0.0412051" pos="-0.0216327 0 0.0152974" quat="0.707107 0.707107 0 0" type="capsule"/>
+                  <geom class="mass" size="0.0772595 0.0834403 0.0169971" pos="0.0412051 0 0.0169971" type="ellipsoid" mass="1.4"/>
+                  <geom name="T12_back_L" class="flesh" size="0.0432653 0.0515064 0.0190574" pos="-0.0618076 0.0515064 0.0169971" type="ellipsoid" material="flesh_l"/>
+                  <geom name="T12_back_R" class="flesh" size="0.0432653 0.0515064 0.0190574" pos="-0.0618076 -0.0515064 0.0169971" type="ellipsoid" material="flesh_r"/>
+                  <geom class="rib" size="0.00412051 0.029432" pos="-0.0257532 0.0414626 0.0178212" quat="0.737394 0.480581 0.474648 0"/>
+                  <geom class="rib" size="0.00412051 0.0268637" pos="-0.0283285 0.0775171 0.00236929" quat="0.860038 0.328829 -0.390136 0"/>
+                  <geom class="rib" size="0.00412051 0.029432" pos="-0.0257532 -0.0414626 0.0178212" quat="0.737394 -0.480581 0.474648 0"/>
+                  <geom class="rib" size="0.00412051 0.0268637" pos="-0.0283285 -0.0775171 0.00236929" quat="0.860038 -0.328829 -0.390136 0"/>
+                  <body name="T11" pos="0 0 0.0339942" quat="0.999962 0 0.00872652 0">
+                    <joint name="T11_T12_bend" range="-0.0698132 0.139626" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                    <joint name="T11_T12_side" range="-0.15708 0.15708" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                    <joint name="T11_T12_twist" range="-0.0349066 0.0349066" damping="2" user="0.60086 0.60086 2.33 0"/>
+                    <geom class="bonemesh" quat="1 0 0 0" mesh="T11"/>
+                    <geom class="bone" size="0.0216327 0.0117434" pos="0 0 0.0139067" type="cylinder"/>
+                    <geom class="bone" size="0.00515064 0.0278896" pos="-0.0494461 0 0.0118465" quat="0.732759 0 0.680488 0" type="capsule"/>
+                    <geom class="bone" size="0.00412051 0.0412051" pos="-0.0216327 0 0.0139067" quat="0.707107 0.707107 0 0" type="capsule"/>
+                    <geom class="mass" size="0.0772595 0.111254 0.0154519" pos="0.0412051 0 0.0154519" type="ellipsoid" mass="1.4"/>
+                    <geom name="T11_back_L" class="flesh" size="0.0432653 0.0515064 0.0175122" pos="-0.0618076 0.0515064 0.0154519" type="ellipsoid" material="flesh_l"/>
+                    <geom name="T11_back_R" class="flesh" size="0.0432653 0.0515064 0.0175122" pos="-0.0618076 -0.0515064 0.0154519" type="ellipsoid" material="flesh_r"/>
+                    <geom name="T11_side_L" class="flesh" size="0.0463557 0.0412051 0.0175122" pos="0.0103013 0.103013 0.0154519" type="ellipsoid" material="flesh_l"/>
+                    <geom name="T11_side_R" class="flesh" size="0.0463557 0.0412051 0.0175122" pos="0.0103013 -0.103013 0.0154519" type="ellipsoid" material="flesh_r"/>
+                    <geom class="rib" size="0.00412051 0.0347086" pos="-0.0257532 0.048416 0.015967" quat="0.732871 0.546715 0.404974 0"/>
+                    <geom class="rib" size="0.00412051 0.034804" pos="-0.0283285 0.0999223 -0.00463557" quat="0.871196 0.390701 -0.297272 0"/>
+                    <geom class="rib" size="0.00412051 0.0347086" pos="-0.0257532 -0.048416 0.015967" quat="0.732871 -0.546715 0.404974 0"/>
+                    <geom class="rib" size="0.00412051 0.034804" pos="-0.0283285 -0.0999223 -0.00463557" quat="0.871196 -0.390701 -0.297272 0"/>
+                    <body name="T10" pos="0 0 0.0309038" quat="0.999848 0 0.017452 0">
+                      <joint name="T10_T11_bend" range="-0.0523599 0.0872665" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                      <joint name="T10_T11_side" range="-0.122173 0.122173" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                      <joint name="T10_T11_twist" range="-0.0523599 0.0523599" damping="2" user="0.60086 0.60086 2.33 0"/>
+                      <geom class="bonemesh" quat="1 0 0 0" mesh="T10"/>
+                      <geom class="bone" size="0.0195724 0.0117434" pos="0 0 0.0139067" type="cylinder"/>
+                      <geom class="bone" size="0.00515064 0.0241367" pos="-0.0381147 0 -0.00154519" quat="0.905589 0 0.424155 0" type="capsule"/>
+                      <geom class="bone" size="0.00412051 0.0412051" pos="-0.0195724 0 0.0139067" quat="0.707107 0.707107 0 0" type="capsule"/>
+                      <geom class="mass" size="0.0800924 0.12516 0.0154519" pos="0.0432653 0 0.0154519" type="ellipsoid" mass="1.4"/>
+                      <geom name="T10_back_L" class="flesh" size="0.0432653 0.0515064 0.0175122" pos="-0.0618076 0.0515064 0.0154519" type="ellipsoid" material="flesh_l"/>
+                      <geom name="T10_back_R" class="flesh" size="0.0432653 0.0515064 0.0175122" pos="-0.0618076 -0.0515064 0.0154519" type="ellipsoid" material="flesh_r"/>
+                      <geom name="T10_side_L" class="flesh" size="0.0486735 0.0412051 0.0175122" pos="0.0118465 0.118465 0.0154519" type="ellipsoid" material="flesh_l"/>
+                      <geom name="T10_side_R" class="flesh" size="0.0486735 0.0412051 0.0175122" pos="0.0118465 -0.118465 0.0154519" type="ellipsoid" material="flesh_r"/>
+                      <geom class="rib" size="0.00412051 0.0375522" pos="-0.0257532 0.0518927 0.015967" quat="0.730951 0.569972 0.37529 0"/>
+                      <geom class="rib" size="0.00412051 0.0408545" pos="-0.0172546 0.111125 0.00695336" quat="0.760786 0.449498 -0.468141 0"/>
+                      <geom class="rib" size="0.00412051 0.0493078" pos="0.0491886 0.111254 -0.0157094" quat="0.815183 -0.345983 -0.464514 0"/>
+                      <geom class="rib" size="0.00412051 0.0220224" pos="0.0946429 0.0660569 -0.0427503" quat="0.863468 -0.457083 -0.213305 0"/>
+                      <geom class="rib" size="0.00412051 0.0375522" pos="-0.0257532 -0.0518927 0.015967" quat="0.730951 -0.569972 0.37529 0"/>
+                      <geom class="rib" size="0.00412051 0.0408545" pos="-0.0172546 -0.111125 0.00695336" quat="0.760786 -0.449498 -0.468141 0"/>
+                      <geom class="rib" size="0.00412051 0.0493078" pos="0.0491886 -0.111254 -0.0157094" quat="0.815183 0.345983 -0.464514 0"/>
+                      <geom class="rib" size="0.00412051 0.0220224" pos="0.0946429 -0.0660569 -0.0427503" quat="0.863468 0.457083 -0.213305 0"/>
+                      <geom name="T10_cage" class="cage" quat="1 0 0 0" type="mesh" mesh="T10"/>
+                      <body name="T9" pos="0 0 0.0309038" quat="0.999657 0 0.0261769 0">
+                        <joint name="T9_T10_bend" range="-0.0349066 0.0698132" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                        <joint name="T9_T10_side" range="-0.10472 0.10472" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                        <joint name="T9_T10_twist" range="-0.0698132 0.0698132" damping="2" user="0.60086 0.60086 2.33 0"/>
+                        <geom class="bonemesh" quat="1 0 0 0" mesh="T9"/>
+                        <geom class="bone" size="0.0189543 0.0105691" pos="0 0 0.012516" type="cylinder"/>
+                        <geom class="bone" size="0.00515064 0.0243749" pos="-0.0378057 0 -0.00293586" quat="0.903861 0 0.427827 0" type="capsule"/>
+                        <geom class="bone" size="0.00412051 0.0412051" pos="-0.0189543 0 0.012516" quat="0.707107 0.707107 0 0" type="capsule"/>
+                        <geom class="mass" size="0.0857581 0.129796 0.0139067" pos="0.0473858 0 0.0139067" type="ellipsoid" mass="1.4"/>
+                        <geom name="T9_back_L" class="flesh" size="0.0432653 0.0515064 0.015967" pos="-0.0618076 0.0515064 0.0139067" type="ellipsoid" material="flesh_l"/>
+                        <geom name="T9_back_R" class="flesh" size="0.0432653 0.0515064 0.015967" pos="-0.0618076 -0.0515064 0.0139067" type="ellipsoid" material="flesh_r"/>
+                        <geom name="T9_side_L" class="flesh" size="0.0533091 0.0412051 0.015967" pos="0.0149368 0.123615 0.0139067" type="ellipsoid" material="flesh_l"/>
+                        <geom name="T9_side_R" class="flesh" size="0.0533091 0.0412051 0.015967" pos="0.0149368 -0.123615 0.0139067" type="ellipsoid" material="flesh_r"/>
+                        <geom class="rib" size="0.00412051 0.0385232" pos="-0.0257532 0.0530515 0.0141127" quat="0.73036 0.57665 0.366127 0"/>
+                        <geom class="rib" size="0.00412051 0.0431372" pos="-0.0157094 0.114859 0.00381147" quat="0.767822 0.443194 -0.462632 0"/>
+                        <geom class="rib" size="0.00412051 0.0526229" pos="0.0548543 0.115374 -0.0224568" quat="0.822302 -0.333283 -0.461239 0"/>
+                        <geom class="rib" size="0.00412051 0.0235951" pos="0.103657 0.0685035 -0.0533606" quat="0.872898 -0.437636 -0.215692 0"/>
+                        <geom class="rib" size="0.00412051 0.0385232" pos="-0.0257532 -0.0530515 0.0141127" quat="0.73036 -0.57665 0.366127 0"/>
+                        <geom class="rib" size="0.00412051 0.0431372" pos="-0.0157094 -0.114859 0.00381147" quat="0.767822 -0.443194 -0.462632 0"/>
+                        <geom class="rib" size="0.00412051 0.0526229" pos="0.0548543 -0.115374 -0.0224568" quat="0.822302 0.333283 -0.461239 0"/>
+                        <geom class="rib" size="0.00412051 0.0235951" pos="0.103657 -0.0685035 -0.0533606" quat="0.872898 0.437636 -0.215692 0"/>
+                        <geom name="T9_cage" class="cage" quat="1 0 0 0" type="mesh" mesh="T9"/>
+                        <body name="T8" pos="0 0 0.0278134" quat="0.999391 0 0.034899 0">
+                          <joint name="T8_T9_bend" range="-0.0349066 0.0698132" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                          <joint name="T8_T9_side" range="-0.10472 0.10472" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                          <joint name="T8_T9_twist" range="-0.0872665 0.0872665" damping="2" user="0.60086 0.60086 2.33 0"/>
+                          <geom class="bonemesh" quat="1 0 0 0" mesh="T8"/>
+                          <geom class="bone" size="0.0183363 0.0105691" pos="0 0 0.012516" type="cylinder"/>
+                          <geom class="bone" size="0.00515064 0.0246147" pos="-0.0374966 0 -0.00293586" quat="0.902151 0 0.431421 0" type="capsule"/>
+                          <geom class="bone" size="0.00412051 0.0412051" pos="-0.0183363 0 0.012516" quat="0.707107 0.707107 0 0" type="capsule"/>
+                          <geom class="mass" size="0.0885909 0.129796 0.0139067" pos="0.0494461 0 0.0139067" type="ellipsoid" mass="1.4"/>
+                          <geom name="T8_back_L" class="flesh" size="0.0432653 0.0515064 0.015967" pos="-0.0618076 0.0515064 0.0139067" type="ellipsoid" material="flesh_l"/>
+                          <geom name="T8_back_R" class="flesh" size="0.0432653 0.0515064 0.015967" pos="-0.0618076 -0.0515064 0.0139067" type="ellipsoid" material="flesh_r"/>
+                          <geom name="T8_side_L" class="flesh" size="0.0556269 0.0412051 0.015967" pos="0.016482 0.123615 0.0139067" type="ellipsoid" material="flesh_l"/>
+                          <geom name="T8_side_R" class="flesh" size="0.0556269 0.0412051 0.015967" pos="0.016482 -0.123615 0.0139067" type="ellipsoid" material="flesh_r"/>
+                          <geom class="rib" size="0.00412051 0.0385232" pos="-0.0257532 0.0530515 0.0141127" quat="0.73036 0.57665 0.366127 0"/>
+                          <geom class="rib" size="0.00412051 0.0436894" pos="-0.0149368 0.114859 0.00381147" quat="0.767085 0.438012 -0.46875 0"/>
+                          <geom class="rib" size="0.00412051 0.0536062" pos="0.0576871 0.115374 -0.0224568" quat="0.820335 -0.327954 -0.468505 0"/>
+                          <geom class="rib" size="0.00412051 0.0237433" pos="0.108163 0.0685035 -0.0533606" quat="0.871961 -0.435373 -0.223906 0"/>
+                          <geom class="rib" size="0.00412051 0.0385232" pos="-0.0257532 -0.0530515 0.0141127" quat="0.73036 -0.57665 0.366127 0"/>
+                          <geom class="rib" size="0.00412051 0.0436894" pos="-0.0149368 -0.114859 0.00381147" quat="0.767085 -0.438012 -0.46875 0"/>
+                          <geom class="rib" size="0.00412051 0.0536062" pos="0.0576871 -0.115374 -0.0224568" quat="0.820335 0.327954 -0.468505 0"/>
+                          <geom class="rib" size="0.00412051 0.0237433" pos="0.108163 -0.0685035 -0.0533606" quat="0.871961 0.435373 -0.223906 0"/>
+                          <geom name="T8_cage" class="cage" quat="1 0 0 0" type="mesh" mesh="T8"/>
+                          <body name="T7" pos="0 0 0.0278134" quat="0.999391 0 0.034899 0">
+                            <joint name="T7_T8_bend" range="-0.0349066 0.0698132" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                            <joint name="T7_T8_side" range="-0.10472 0.10472" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                            <joint name="T7_T8_twist" range="-0.0872665 0.0872665" damping="2" user="0.60086 0.60086 2.33 0"/>
+                            <geom class="bonemesh" pos="0 0 0" quat="1 0 0 0" mesh="T7"/>
+                            <geom class="bone" size="0.0177182 0.011352" pos="0 0 0.0134432" type="cylinder"/>
+                            <geom class="bone" size="0.00515064 0.024856" pos="-0.0371876 0 -0.00200875" quat="0.90046 0 0.434938 0" type="capsule"/>
+                            <geom class="bone" size="0.00412051 0.0412051" pos="-0.0177182 0 0.0134432" quat="0.707107 0.707107 0 0" type="capsule"/>
+                            <geom class="mass" size="0.0885909 0.12516 0.0149368" pos="0.0494461 0 0.0149368" type="ellipsoid" mass="1.7"/>
+                            <geom name="T7_back_L" class="flesh" size="0.0432653 0.0515064 0.0169971" pos="-0.0618076 0.0515064 0.0149368" type="ellipsoid" material="flesh_l"/>
+                            <geom name="T7_back_R" class="flesh" size="0.0432653 0.0515064 0.0169971" pos="-0.0618076 -0.0515064 0.0149368" type="ellipsoid" material="flesh_r"/>
+                            <geom name="T7_side_L" class="flesh" size="0.0556269 0.0412051 0.0169971" pos="0.016482 0.118465 0.0149368" type="ellipsoid" material="flesh_l"/>
+                            <geom name="T7_side_R" class="flesh" size="0.0556269 0.0412051 0.0169971" pos="0.016482 -0.118465 0.0149368" type="ellipsoid" material="flesh_r"/>
+                            <geom class="rib" size="0.00412051 0.0375522" pos="-0.0257532 0.0518927 0.0153489" quat="0.730951 0.569972 0.37529 0"/>
+                            <geom class="rib" size="0.00412051 0.0427505" pos="-0.0149368 0.111125 0.00504762" quat="0.76835 0.425335 -0.478257 0"/>
+                            <geom class="rib" size="0.00412051 0.053059" pos="0.0576871 0.111254 -0.0212206" quat="0.821421 -0.31908 -0.472711 0"/>
+                            <geom class="rib" size="0.00412051 0.035955" pos="0.111254 0.0520214 -0.0521244" quat="0.819697 -0.533026 -0.209715 0"/>
+                            <geom class="rib" size="0.00412051 0.0375522" pos="-0.0257532 -0.0518927 0.0153489" quat="0.730951 -0.569972 0.37529 0"/>
+                            <geom class="rib" size="0.00412051 0.0427505" pos="-0.0149368 -0.111125 0.00504762" quat="0.76835 -0.425335 -0.478257 0"/>
+                            <geom class="rib" size="0.00412051 0.053059" pos="0.0576871 -0.111254 -0.0212206" quat="0.821421 0.31908 -0.472711 0"/>
+                            <geom class="rib" size="0.00412051 0.035955" pos="0.111254 -0.0520214 -0.0521244" quat="0.819697 0.533026 -0.209715 0"/>
+                            <geom name="T7_cage" class="cage" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="T7"/>
+                            <body name="T6" pos="0 0 0.0298737" quat="0.999391 0 0.034899 0">
+                              <joint name="T6_T7_bend" range="-0.0349066 0.0523599" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                              <joint name="T6_T7_side" range="-0.10472 0.10472" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                              <joint name="T6_T7_twist" range="-0.0872665 0.0872665" damping="2" user="0.60086 0.60086 2.33 0"/>
+                              <geom class="bonemesh" pos="0 0 0" quat="1 0 0 0" mesh="T6"/>
+                              <geom class="bone" size="0.0171001 0.0101777" pos="0 0 0.0120525" type="cylinder"/>
+                              <geom class="bone" size="0.00515064 0.0250988" pos="-0.0368786 0 -0.00339942" quat="0.898789 0 0.438381 0" type="capsule"/>
+                              <geom class="bone" size="0.00412051 0.0412051" pos="-0.0171001 0 0.0120525" quat="0.707107 0.707107 0 0" type="capsule"/>
+                              <geom class="mass" size="0.0857581 0.120525 0.0133917" pos="0.0473858 0 0.0133917" type="ellipsoid" mass="1.6"/>
+                              <geom name="T6_back_L" class="flesh" size="0.0432653 0.0515064 0.0154519" pos="-0.0618076 0.0515064 0.0133917" type="ellipsoid" material="flesh_l"/>
+                              <geom name="T6_back_R" class="flesh" size="0.0432653 0.0515064 0.0154519" pos="-0.0618076 -0.0515064 0.0133917" type="ellipsoid" material="flesh_r"/>
+                              <geom name="T6_side_L" class="flesh" size="0.0533091 0.0412051 0.0154519" pos="0.0149368 0.113314 0.0133917" type="ellipsoid" material="flesh_l"/>
+                              <geom name="T6_side_R" class="flesh" size="0.0533091 0.0412051 0.0154519" pos="0.0149368 -0.113314 0.0133917" type="ellipsoid" material="flesh_r"/>
+                              <geom class="rib" size="0.00412051 0.0365922" pos="-0.0257532 0.0507338 0.0134947" quat="0.731566 0.562788 0.384812 0"/>
+                              <geom class="rib" size="0.00412051 0.0410398" pos="-0.0157094 0.107391 0.00448105" quat="0.760552 0.424917 -0.490923 0"/>
+                              <geom class="rib" size="0.00412051 0.0507344" pos="0.0548543 0.107133 -0.0181817" quat="0.81234 -0.324933 -0.484275 0"/>
+                              <geom class="rib" size="0.00412051 0.0339082" pos="0.106618 0.0504762 -0.0452226" quat="0.812092 -0.542435 -0.215104 0"/>
+                              <geom class="rib" size="0.00412051 0.0365922" pos="-0.0257532 -0.0507338 0.0134947" quat="0.731566 -0.562788 0.384812 0"/>
+                              <geom class="rib" size="0.00412051 0.0410398" pos="-0.0157094 -0.107391 0.00448105" quat="0.760552 -0.424917 -0.490923 0"/>
+                              <geom class="rib" size="0.00412051 0.0507344" pos="0.0548543 -0.107133 -0.0181817" quat="0.81234 0.324933 -0.484275 0"/>
+                              <geom class="rib" size="0.00412051 0.0339082" pos="0.106618 -0.0504762 -0.0452226" quat="0.812092 0.542435 -0.215104 0"/>
+                              <geom name="T6_cage" class="cage" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="T6"/>
+                              <geom class="bone" size="0.00618076 0.0154519 0.0257532" pos="0.123615 0 -0.0766415" type="box"/>
+                              <body name="T5" pos="0 0 0.0267833" quat="0.999391 0 0.034899 0">
+                                <joint name="T5_T6_bend" range="-0.0349066 0.0523599" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                                <joint name="T5_T6_side" range="-0.10472 0.10472" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                                <joint name="T5_T6_twist" range="-0.0872665 0.0872665" damping="2" user="0.60086 0.60086 2.33 0"/>
+                                <geom class="bonemesh" pos="0 0 0" quat="1 0 0 0" mesh="T5"/>
+                                <geom class="bone" size="0.016482 0.0101777" pos="0 0 0.0120525" type="cylinder"/>
+                                <geom class="bone" size="0.00515064 0.025343" pos="-0.0365695 0 -0.00339942" quat="0.897137 0 0.441752 0" type="capsule"/>
+                                <geom class="bone" size="0.00412051 0.0412051" pos="-0.016482 0 0.0120525" quat="0.707107 0.707107 0 0" type="capsule"/>
+                                <geom class="mass" size="0.0800924 0.111254 0.0133917" pos="0.0432653 0 0.0133917" type="ellipsoid" mass="1.5"/>
+                                <geom name="T5_back_L" class="flesh" size="0.0432653 0.0515064 0.0154519" pos="-0.0618076 0.0515064 0.0133917" type="ellipsoid" material="flesh_l"/>
+                                <geom name="T5_back_R" class="flesh" size="0.0432653 0.0515064 0.0154519" pos="-0.0618076 -0.0515064 0.0133917" type="ellipsoid" material="flesh_r"/>
+                                <geom name="T5_side_L" class="flesh" size="0.0486735 0.0412051 0.0154519" pos="0.0118465 0.103013 0.0133917" type="ellipsoid" material="flesh_l"/>
+                                <geom name="T5_side_R" class="flesh" size="0.0486735 0.0412051 0.0154519" pos="0.0118465 -0.103013 0.0133917" type="ellipsoid" material="flesh_r"/>
+                                <geom class="rib" size="0.00412051 0.0347086" pos="-0.0257532 0.048416 0.0134947" quat="0.732871 0.546715 0.404974 0"/>
+                                <geom class="rib" size="0.00412051 0.0378782" pos="-0.0172546 0.0999223 0.00576871" quat="0.753651 0.414982 -0.509706 0"/>
+                                <geom class="rib" size="0.00412051 0.0468941" pos="0.0491886 0.0988922 -0.0132886" quat="0.805157 -0.327396 -0.494504 0"/>
+                                <geom class="rib" size="0.00412051 0.0303363" pos="0.097347 0.0473858 -0.0364665" quat="0.807964 -0.54636 -0.220646 0"/>
+                                <geom class="rib" size="0.00412051 0.0347086" pos="-0.0257532 -0.048416 0.0134947" quat="0.732871 -0.546715 0.404974 0"/>
+                                <geom class="rib" size="0.00412051 0.0378782" pos="-0.0172546 -0.0999223 0.00576871" quat="0.753651 -0.414982 -0.509706 0"/>
+                                <geom class="rib" size="0.00412051 0.0468941" pos="0.0491886 -0.0988922 -0.0132886" quat="0.805157 0.327396 -0.494504 0"/>
+                                <geom class="rib" size="0.00412051 0.0303363" pos="0.097347 -0.0473858 -0.0364665" quat="0.807964 0.54636 -0.220646 0"/>
+                                <geom name="T5_cage" class="cage" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="T5"/>
+                                <body name="T4" pos="0 0 0.0267833" quat="0.999391 0 0.034899 0">
+                                  <joint name="T4_T5_bend" range="-0.0349066 0.0523599" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                                  <joint name="T4_T5_side" range="-0.10472 0.10472" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                                  <joint name="T4_T5_twist" range="-0.0872665 0.0872665" damping="2" user="0.60086 0.60086 2.33 0"/>
+                                  <geom class="bonemesh" pos="0 0 0" quat="1 0 0 0" mesh="T4"/>
+                                  <geom class="bone" size="0.015864 0.00939476" pos="0 0 0.0111254" type="cylinder"/>
+                                  <geom class="bone" size="0.00515064 0.0255887" pos="-0.0362605 0 -0.00432653" quat="0.895505 0 0.445052 0" type="capsule"/>
+                                  <geom class="bone" size="0.00412051 0.0412051" pos="-0.015864 0 0.0111254" quat="0.707107 0.707107 0 0" type="capsule"/>
+                                  <geom class="mass" size="0.0772595 0.101983 0.0123615" pos="0.0412051 0 0.0123615" type="ellipsoid" mass="1.35"/>
+                                  <geom name="T4_back_L" class="flesh" size="0.0432653 0.0515064 0.0144218" pos="-0.0618076 0.0515064 0.0123615" type="ellipsoid" material="flesh_l"/>
+                                  <geom name="T4_back_R" class="flesh" size="0.0432653 0.0515064 0.0144218" pos="-0.0618076 -0.0515064 0.0123615" type="ellipsoid" material="flesh_r"/>
+                                  <geom name="T4_side_L" class="flesh" size="0.0463557 0.0412051 0.0144218" pos="0.0103013 0.0927114 0.0123615" type="ellipsoid" material="flesh_l"/>
+                                  <geom name="T4_side_R" class="flesh" size="0.0463557 0.0412051 0.0144218" pos="0.0103013 -0.0927114 0.0123615" type="ellipsoid" material="flesh_r"/>
+                                  <geom class="rib" size="0.00412051 0.0328805" pos="-0.0257532 0.0460982 0.0122585" quat="0.734276 0.528006 0.426671 0"/>
+                                  <geom class="rib" size="0.00412051 0.0347763" pos="-0.0187998 0.0924539 0.00582022" quat="0.745346 0.402387 -0.531549 0"/>
+                                  <geom class="rib" size="0.00412051 0.0430887" pos="0.0435229 0.0906512 -0.00963169" quat="0.796541 -0.330151 -0.506481 0"/>
+                                  <geom class="rib" size="0.00412051 0.0267734" pos="0.0880759 0.0442955 -0.0289466" quat="0.802673 -0.551247 -0.227689 0"/>
+                                  <geom class="rib" size="0.00412051 0.0328805" pos="-0.0257532 -0.0460982 0.0122585" quat="0.734276 -0.528006 0.426671 0"/>
+                                  <geom class="rib" size="0.00412051 0.0347763" pos="-0.0187998 -0.0924539 0.00582022" quat="0.745346 -0.402387 -0.531549 0"/>
+                                  <geom class="rib" size="0.00412051 0.0430887" pos="0.0435229 -0.0906512 -0.00963169" quat="0.796541 0.330151 -0.506481 0"/>
+                                  <geom class="rib" size="0.00412051 0.0267734" pos="0.0880759 -0.0442955 -0.0289466" quat="0.802673 0.551247 -0.227689 0"/>
+                                  <geom name="T4_cage" class="cage" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="T4"/>
+                                  <geom class="bone" size="0.00618076 0.0154519 0.0257532" pos="0.103013 0 -0.0572751" type="box"/>
+                                  <site name="sternum" size="0.012" pos="0.113314 0 -0.0572751"/>
+                                  <body name="T3" pos="0 0 0.0247231" quat="0.999657 0 0.0261769 0">
+                                    <joint name="T3_T4_bend" range="-0.0174533 0.0523599" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                                    <joint name="T3_T4_side" range="-0.0872665 0.0872665" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                                    <joint name="T3_T4_twist" range="-0.0872665 0.0872665" damping="2" user="0.60086 0.60086 2.33 0"/>
+                                    <geom class="bonemesh" pos="0 0 0" quat="1 0 0 0" mesh="T3"/>
+                                    <geom class="bone" size="0.0152459 0.00939476" pos="0 0 0.0111254" type="cylinder"/>
+                                    <geom class="bone" size="0.00515064 0.0258357" pos="-0.0359514 0 -0.00432653" quat="0.893892 0 0.448283 0" type="capsule"/>
+                                    <geom class="bone" size="0.00412051 0.0412051" pos="-0.0152459 0 0.0111254" quat="0.707107 0.707107 0 0" type="capsule"/>
+                                    <geom class="mass" size="0.0772595 0.0880759 0.0123615" pos="0.0412051 0 0.0123615" type="ellipsoid" mass="1.2"/>
+                                    <geom name="T3_back_L" class="flesh" size="0.0432653 0.0515064 0.0144218" pos="-0.0618076 0.0515064 0.0123615" type="ellipsoid" material="flesh_l"/>
+                                    <geom name="T3_back_R" class="flesh" size="0.0432653 0.0515064 0.0144218" pos="-0.0618076 -0.0515064 0.0123615" type="ellipsoid" material="flesh_r"/>
+                                    <geom class="rib" size="0.00412051 0.0302644" pos="-0.0257532 0.0426215 0.0122585" quat="0.736578 0.493875 0.462105 0"/>
+                                    <geom class="rib" size="0.00412051 0.0303235" pos="-0.0211176 0.0812513 0.00710788" quat="0.736522 0.371874 -0.565018 0"/>
+                                    <geom class="rib" size="0.00412051 0.037737" pos="0.0350243 0.0782897 -0.00473858" quat="0.789201 -0.328594 -0.518832 0"/>
+                                    <geom class="rib" size="0.00412051 0.0216633" pos="0.0741692 0.0396599 -0.0201905" quat="0.801658 -0.54868 -0.237267 0"/>
+                                    <geom class="rib" size="0.00412051 0.0302644" pos="-0.0257532 -0.0426215 0.0122585" quat="0.736578 -0.493875 0.462105 0"/>
+                                    <geom class="rib" size="0.00412051 0.0303235" pos="-0.0211176 -0.0812513 0.00710788" quat="0.736522 -0.371874 -0.565018 0"/>
+                                    <geom class="rib" size="0.00412051 0.037737" pos="0.0350243 -0.0782897 -0.00473858" quat="0.789201 0.328594 -0.518832 0"/>
+                                    <geom class="rib" size="0.00412051 0.0216633" pos="0.0741692 -0.0396599 -0.0201905" quat="0.801658 0.54868 -0.237267 0"/>
+                                    <geom name="T3_cage" class="cage" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="T3"/>
+                                    <body name="T2" pos="0 0 0.0247231" quat="0.999657 0 0.0261769 0">
+                                      <joint name="T2_T3_bend" range="-0.0174533 0.0523599" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                                      <joint name="T2_T3_side" range="-0.0872665 0.0872665" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                                      <joint name="T2_T3_twist" range="-0.0872665 0.0872665" damping="2" user="0.60086 0.60086 2.33 0"/>
+                                      <geom class="bonemesh" quat="1 0 0 0" mesh="T2"/>
+                                      <geom class="bone" size="0.0146278 0.00861186" pos="0 0 0.0101983" type="cylinder"/>
+                                      <geom class="bone" size="0.00515064 0.026084" pos="-0.0356424 0 -0.00525365" quat="0.892298 0 0.451447 0" type="capsule"/>
+                                      <geom class="bone" size="0.00412051 0.0412051" pos="-0.0146278 0 0.0101983" quat="0.707107 0.707107 0 0" type="capsule"/>
+                                      <geom class="mass" size="0.0772595 0.0741692 0.0113314" pos="0.0412051 0 0.0113314" type="ellipsoid" mass="1"/>
+                                      <geom name="T2_back_L" class="flesh" size="0.0432653 0.0515064 0.0133917" pos="-0.0618076 0.0515064 0.0113314" type="ellipsoid" material="flesh_l"/>
+                                      <geom name="T2_back_R" class="flesh" size="0.0432653 0.0515064 0.0133917" pos="-0.0618076 -0.0515064 0.0113314" type="ellipsoid" material="flesh_r"/>
+                                      <geom class="rib" size="0.00412051 0.0278373" pos="-0.0257532 0.0391448 0.0110224" quat="0.739092 0.450618 0.500686 0"/>
+                                      <geom class="rib" size="0.00412051 0.0260731" pos="-0.0234354 0.0700486 0.00715938" quat="0.724357 0.327263 -0.6068 0"/>
+                                      <geom class="rib" size="0.00412051 0.0324224" pos="0.0265258 0.0659281 -0.00108163" quat="0.77925 -0.326181 -0.53514 0"/>
+                                      <geom class="rib" size="0.00412051 0.0165623" pos="0.0602624 0.0350243 -0.0126706" quat="0.799965 -0.544248 -0.252687 0"/>
+                                      <geom class="rib" size="0.00412051 0.0278373" pos="-0.0257532 -0.0391448 0.0110224" quat="0.739092 -0.450618 0.500686 0"/>
+                                      <geom class="rib" size="0.00412051 0.0260731" pos="-0.0234354 -0.0700486 0.00715938" quat="0.724357 -0.327263 -0.6068 0"/>
+                                      <geom class="rib" size="0.00412051 0.0324224" pos="0.0265258 -0.0659281 -0.00108163" quat="0.77925 0.326181 -0.53514 0"/>
+                                      <geom class="rib" size="0.00412051 0.0165623" pos="0.0602624 -0.0350243 -0.0126706" quat="0.799965 0.544248 -0.252687 0"/>
+                                      <geom name="T2_cage" class="cage" quat="1 0 0 0" type="mesh" mesh="T2"/>
+                                      <geom class="bone" size="0.00618076 0.0154519 0.0257532" pos="0.0721089 0 -0.0379087" type="box"/>
+                                      <body name="clavicle_L" pos="0.0781918 0.0257532 0.0280493" quat="0.972369 0 -0.23345 0">
+                                        <joint name="sc_elev_L" class="girdle" range="-0.174533 0.698132" axis="1 0 0"/>
+                                        <joint name="sc_protract_L" class="girdle" range="-0.436332 0.436332" axis="0 0 -1"/>
+                                        <joint name="sc_rot_L" class="girdle" range="-0.0872665 0.698132" axis="0 1 0"/>
+                                        <geom class="bonemesh" pos="0 0 0" quat="1 0 0 0" mesh="clavicle_L"/>
+                                        <geom class="bone" size="0.00791277 0.0655737" pos="-0.0128766 0.0638311 0.00772595" quat="0.664146 0.732841 0.147835 0" type="capsule"/>
+                                        <geom class="mass" size="0.0197819 0.0655737" pos="-0.0128766 0.0638311 0.00772595" quat="0.664146 0.732841 0.147835 0" type="capsule" mass="0.3"/>
+                                        <body name="scapula_L" pos="-0.0257532 0.127662 0.0154519">
+                                          <joint name="ac_tilt_L" class="girdle_ac" range="-0.261799 0.261799" axis="1 0 0"/>
+                                          <joint name="ac_tip_L" class="girdle_ac" range="-0.261799 0.261799" axis="0 1 0"/>
+                                          <joint name="ac_turn_L" class="girdle_ac" range="-0.261799 0.261799"/>
+                                          <geom class="bonemesh" quat="1 0 0 0" mesh="scapula_L"/>
+                                          <geom class="bone" size="0.00618076 0.0515064 0.0824102" pos="-0.113314 -0.0618076 -0.0721089" type="ellipsoid"/>
+                                          <geom class="bone" size="0.00618076 0.0709966" pos="-0.0515064 -0.0463557 -0.0154519" quat="0.78027 -0.418399 0.464888 0" type="capsule"/>
+                                          <geom class="mass" size="0.0309038 0.0618076 0.0824102" pos="-0.113314 -0.0618076 -0.0721089" type="ellipsoid" mass="0.8"/>
+                                          <geom name="scapula_L" class="flesh" size="0.0309038 0.0618076 0.0824102" pos="-0.144218 -0.0669583 -0.0721089" type="ellipsoid" material="flesh_l"/>
+                                          <site name="shoulder_L" size="0.012"/>
+                                          <body name="humerus_L" pos="0 0.00515064 -0.0463557">
+                                            <joint name="shoulder_flex_L" class="shoulder" range="-0.872665 2.96706" axis="0 -1 0"/>
+                                            <joint name="shoulder_abd_L" class="shoulder" range="-0.349066 2.96706" springref="0.261799" axis="1 0 0"/>
+                                            <joint name="shoulder_inrot_L" class="shoulder" range="-1.0472 1.22173" axis="0 0 -1"/>
+                                            <geom class="bonemesh" quat="1 0 0 0" mesh="humerus_L"/>
+                                            <geom class="bone" size="0.0217551"/>
+                                            <geom class="bone" size="0.0108776 0.140212" pos="0 0 -0.140212" type="capsule"/>
+                                            <geom class="mass" size="0.0444991 0.120872" pos="0 0 -0.140212" type="capsule" mass="1.9"/>
+                                            <geom name="arm_L" class="flesh" size="0.045 0.045 0.125707" pos="-0.01 0 -0.145047" type="ellipsoid" material="flesh_l"/>
+                                            <geom name="upperarm_L" class="limb_cage" size="0.0346104 0.0821932" pos="-0.01 0 -0.178891" type="capsule"/>
+                                            <geom name="elbow_L" class="flesh" size="0.0247217" pos="-0.02 0 -0.280424"/>
+                                            <geom name="deltoid_L" class="flesh" size="0.0444991" pos="0 0.02 -0.0290094" material="flesh_l"/>
+                                            <site name="lm_shoulder_L" size="0.012" group="2" rgba="0.9 0.3 0.2 1"/>
+                                            <body name="forearm_L" pos="0 0 -0.280424">
+                                              <joint name="elbow_L" class="elbow" range="0 2.53073" springref="0.174533" axis="0 -1 0"/>
+                                              <joint name="pronation_L" class="forearm" range="-0.174533 2.61799" axis="0 0 -1"/>
+                                              <geom class="bonemesh" quat="1 0 0 0" mesh="forearm_L"/>
+                                              <geom class="bone" size="0.00809314 0.126892" pos="0 0.016 -0.126829" quat="0.999876 0.0157634 0 0" type="capsule"/>
+                                              <geom class="bone" size="0.00809314 0.126877" pos="0 -0.0085 -0.126829" quat="0.999905 0.0137942 0 0" type="capsule"/>
+                                              <geom class="mass" size="0.0354075 0.10871" pos="0 0 -0.129417" type="capsule" mass="1.15"/>
+                                              <geom name="forearm_L" class="hand_flesh" size="0.03 0.035 0.113887" pos="-0.005 0 -0.124241" type="ellipsoid" material="flesh_l"/>
+                                              <site name="elbow_L" size="0.012" pos="-0.02 0 0"/>
+                                              <site name="lm_elbow_L" size="0.012" group="2" rgba="0.9 0.3 0.2 1"/>
+                                              <body name="hand_L" pos="0 0 -0.253658">
+                                                <joint name="wrist_flex_L" class="wrist" range="-1.48353 1.39626" axis="0 -1 0"/>
+                                                <joint name="wrist_dev_L" class="wrist" range="-0.349066 0.523599" axis="1 0 0"/>
+                                                <geom class="bonemesh" mesh="hand_L"/>
+                                                <geom class="bone" size="0.0124241 0.0434842 0.0880037" pos="0 0 -0.082827" type="box"/>
+                                                <geom class="mass" size="0.0155301 0.0465902 0.0931804" pos="0 0 -0.082827" type="box" mass="0.45"/>
+                                                <geom name="hand_L" class="hand_flesh" size="0.0186361 0.0465902 0.082827" pos="-0.00517669 0 -0.082827" type="ellipsoid" material="flesh_l"/>
+                                                <site name="palm_L" size="0.012" pos="0.0103534 0 -0.082827"/>
+                                                <site name="lm_wrist_L" size="0.012" group="2" rgba="0.9 0.3 0.2 1"/>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                      </body>
+                                      <body name="clavicle_R" pos="0.0781918 -0.0257532 0.0280493" quat="0.972369 0 -0.23345 0">
+                                        <joint name="sc_elev_R" class="girdle" range="-0.174533 0.698132" axis="-1 0 0"/>
+                                        <joint name="sc_protract_R" class="girdle" range="-0.436332 0.436332"/>
+                                        <joint name="sc_rot_R" class="girdle" range="-0.0872665 0.698132" axis="0 1 0"/>
+                                        <geom class="bonemesh" pos="0 0 0" quat="1 0 0 0" mesh="clavicle_R"/>
+                                        <geom class="bone" size="0.00791277 0.0655737" pos="-0.0128766 -0.0638311 0.00772595" quat="0.664146 -0.732841 0.147835 0" type="capsule"/>
+                                        <geom class="mass" size="0.0197819 0.0655737" pos="-0.0128766 -0.0638311 0.00772595" quat="0.664146 -0.732841 0.147835 0" type="capsule" mass="0.3"/>
+                                        <body name="scapula_R" pos="-0.0257532 -0.127662 0.0154519">
+                                          <joint name="ac_tilt_R" class="girdle_ac" range="-0.261799 0.261799" axis="-1 0 0"/>
+                                          <joint name="ac_tip_R" class="girdle_ac" range="-0.261799 0.261799" axis="0 1 0"/>
+                                          <joint name="ac_turn_R" class="girdle_ac" range="-0.261799 0.261799" axis="0 0 -1"/>
+                                          <geom class="bonemesh" quat="1 0 0 0" mesh="scapula_R"/>
+                                          <geom class="bone" size="0.00618076 0.0515064 0.0824102" pos="-0.113314 0.0618076 -0.0721089" type="ellipsoid"/>
+                                          <geom class="bone" size="0.00618076 0.0709966" pos="-0.0515064 0.0463557 -0.0154519" quat="0.78027 0.418399 0.464888 0" type="capsule"/>
+                                          <geom class="mass" size="0.0309038 0.0618076 0.0824102" pos="-0.113314 0.0618076 -0.0721089" type="ellipsoid" mass="0.8"/>
+                                          <geom name="scapula_R" class="flesh" size="0.0309038 0.0618076 0.0824102" pos="-0.144218 0.0669583 -0.0721089" type="ellipsoid" material="flesh_r"/>
+                                          <site name="shoulder_R" size="0.012"/>
+                                          <body name="humerus_R" pos="0 -0.00515064 -0.0463557">
+                                            <joint name="shoulder_flex_R" class="shoulder" range="-0.872665 2.96706" axis="0 -1 0"/>
+                                            <joint name="shoulder_abd_R" class="shoulder" range="-0.349066 2.96706" springref="0.261799" axis="-1 0 0"/>
+                                            <joint name="shoulder_inrot_R" class="shoulder" range="-1.0472 1.22173"/>
+                                            <geom class="bonemesh" quat="1 0 0 0" mesh="humerus_R"/>
+                                            <geom class="bone" size="0.0217551"/>
+                                            <geom class="bone" size="0.0108776 0.140212" pos="0 0 -0.140212" type="capsule"/>
+                                            <geom class="mass" size="0.0444991 0.120872" pos="0 0 -0.140212" type="capsule" mass="1.9"/>
+                                            <geom name="arm_R" class="flesh" size="0.045 0.045 0.125707" pos="-0.01 0 -0.145047" type="ellipsoid" material="flesh_r"/>
+                                            <geom name="upperarm_R" class="limb_cage" size="0.0346104 0.0821932" pos="-0.01 0 -0.178891" type="capsule"/>
+                                            <geom name="elbow_R" class="flesh" size="0.0247217" pos="-0.02 0 -0.280424"/>
+                                            <geom name="deltoid_R" class="flesh" size="0.0444991" pos="0 -0.02 -0.0290094" material="flesh_r"/>
+                                            <site name="lm_shoulder_R" size="0.012" group="2" rgba="0.9 0.3 0.2 1"/>
+                                            <body name="forearm_R" pos="0 0 -0.280424">
+                                              <joint name="elbow_R" class="elbow" range="0 2.53073" springref="0.174533" axis="0 -1 0"/>
+                                              <joint name="pronation_R" class="forearm" range="-0.174533 2.61799"/>
+                                              <geom class="bonemesh" quat="1 0 0 0" mesh="forearm_R"/>
+                                              <geom class="bone" size="0.00809314 0.126892" pos="0 -0.016 -0.126829" quat="0.999876 -0.0157634 0 0" type="capsule"/>
+                                              <geom class="bone" size="0.00809314 0.126877" pos="0 0.0085 -0.126829" quat="0.999905 -0.0137942 0 0" type="capsule"/>
+                                              <geom class="mass" size="0.0354075 0.10871" pos="0 0 -0.129417" type="capsule" mass="1.15"/>
+                                              <geom name="forearm_R" class="hand_flesh" size="0.03 0.035 0.113887" pos="-0.005 0 -0.124241" type="ellipsoid" material="flesh_r"/>
+                                              <site name="elbow_R" size="0.012" pos="-0.02 0 0"/>
+                                              <site name="lm_elbow_R" size="0.012" group="2" rgba="0.9 0.3 0.2 1"/>
+                                              <body name="hand_R" pos="0 0 -0.253658">
+                                                <joint name="wrist_flex_R" class="wrist" range="-1.48353 1.39626" axis="0 -1 0"/>
+                                                <joint name="wrist_dev_R" class="wrist" range="-0.349066 0.523599" axis="-1 0 0"/>
+                                                <geom class="bonemesh" quat="1 0 0 0" mesh="hand_R"/>
+                                                <geom class="bone" size="0.0124241 0.0434842 0.0880037" pos="0 0 -0.082827" type="box"/>
+                                                <geom class="mass" size="0.0155301 0.0465902 0.0931804" pos="0 0 -0.082827" type="box" mass="0.45"/>
+                                                <geom name="hand_R" class="hand_flesh" size="0.0186361 0.0465902 0.082827" pos="-0.00517669 0 -0.082827" type="ellipsoid" material="flesh_r"/>
+                                                <site name="palm_R" size="0.012" pos="0.0103534 0 -0.082827"/>
+                                                <site name="lm_wrist_R" size="0.012" group="2" rgba="0.9 0.3 0.2 1"/>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                      </body>
+                                      <body name="T1" pos="0 0 0.0226628" quat="0.999657 0 0.0261769 0">
+                                        <joint name="T1_T2_bend" range="-0.0174533 0.0523599" damping="2" axis="0 1 0" user="2.6169 4.2992 2.6 0"/>
+                                        <joint name="T1_T2_side" range="-0.0872665 0.0872665" damping="2" axis="1 0 0" user="1.5646 1.5646 3.67 0"/>
+                                        <joint name="T1_T2_twist" range="-0.0872665 0.0872665" damping="2" user="0.60086 0.60086 2.33 0"/>
+                                        <geom class="bonemesh" quat="1 0 0 0" mesh="T1"/>
+                                        <geom class="bone" size="0.0140097 0.00743752" pos="0 0 0.00880759" type="cylinder"/>
+                                        <geom class="bone" size="0.00515064 0.0263336" pos="-0.0353334 0 -0.00664432" quat="0.890723 0 0.454546 0" type="capsule"/>
+                                        <geom class="bone" size="0.00412051 0.0412051" pos="-0.0140097 0 0.00880759" quat="0.707107 0.707107 0 0" type="capsule"/>
+                                        <geom class="mass" size="0.0772595 0.0556269 0.00978621" pos="0.0412051 0 0.00978621" type="ellipsoid" mass="0.85"/>
+                                        <geom name="T1_back_L" class="flesh" size="0.0432653 0.0515064 0.0118465" pos="-0.0618076 0.0515064 0.00978621" type="ellipsoid" material="flesh_l"/>
+                                        <geom name="T1_back_R" class="flesh" size="0.0432653 0.0515064 0.0118465" pos="-0.0618076 -0.0515064 0.00978621" type="ellipsoid" material="flesh_r"/>
+                                        <geom class="rib" size="0.00412051 0.0249899" pos="-0.0257532 0.0345093 0.00916813" quat="0.742649 0.374668 0.555064 0"/>
+                                        <geom class="rib" size="0.00412051 0.0216633" pos="-0.0257532 0.0551118 0.00659281" quat="0.707107 0.218557 -0.672483 0"/>
+                                        <geom class="rib" size="0.00412051 0.0266741" pos="0.0180272 0.0494461 0.00195724" quat="0.766089 -0.302463 -0.567118 0"/>
+                                        <geom class="rib" size="0.00412051 0.0101977" pos="0.0463557 0.0288436 -0.00576871" quat="0.80717 -0.50059 -0.312869 0"/>
+                                        <geom class="rib" size="0.00412051 0.0249899" pos="-0.0257532 -0.0345093 0.00916813" quat="0.742649 -0.374668 0.555064 0"/>
+                                        <geom class="rib" size="0.00412051 0.0216633" pos="-0.0257532 -0.0551118 0.00659281" quat="0.707107 -0.218557 -0.672483 0"/>
+                                        <geom class="rib" size="0.00412051 0.0266741" pos="0.0180272 -0.0494461 0.00195724" quat="0.766089 0.302463 -0.567118 0"/>
+                                        <geom class="rib" size="0.00412051 0.0101977" pos="0.0463557 -0.0288436 -0.00576871" quat="0.80717 0.50059 -0.312869 0"/>
+                                        <geom name="T1_cage" class="cage" quat="1 0 0 0" type="mesh" mesh="T1"/>
+                                        <body name="C7" pos="0 0 0.0195724" quat="0.999848 0 -0.017452 0">
+                                          <joint name="C7_T1_bend" range="-0.0523599 0.0698132" damping="0.4" axis="0 1 0" user="0.26917 0.26291 2.5 0"/>
+                                          <joint name="C7_T1_side" range="-0.0698132 0.0698132" damping="0.4" axis="1 0 0" user="0.36933 0.36933 2.5 0"/>
+                                          <joint name="C7_T1_twist" range="-0.0523599 0.0523599" damping="0.4" user="0.47574 0.47574 2.5 0"/>
+                                          <geom class="bonemesh" quat="1 0 0 0" mesh="C7"/>
+                                          <geom class="bone" size="0.0086264 0.00590046" pos="0 0 0.00698738" type="cylinder"/>
+                                          <geom class="bone" size="0.0043132 0.0157003" pos="-0.0237226 0 0.00267418" quat="0.798349 0 0.602196 0" type="capsule"/>
+                                          <geom class="bone" size="0.00345056 0.021566" pos="-0.0086264 0 0.00698738" quat="0.707107 0.707107 0 0" type="capsule"/>
+                                          <geom class="mass" size="0.0388188 0.00776376" pos="0 0 0.00776376" type="cylinder" mass="0.13"/>
+                                          <geom name="C7_back" class="flesh" size="0.021566 0.0345056 0.00948904" pos="-0.0388188 0 0.00776376" type="ellipsoid"/>
+                                          <body name="C6" pos="0 0 0.0155275" quat="0.999391 0 -0.034899 0">
+                                            <joint name="C6_C7_bend" range="-0.0523599 0.0698132" damping="0.4" axis="0 1 0" user="0.26917 0.26291 2.5 0"/>
+                                            <joint name="C6_C7_side" range="-0.122173 0.122173" damping="0.4" axis="1 0 0" user="0.36933 0.36933 2.5 0"/>
+                                            <joint name="C6_C7_twist" range="-0.10472 0.10472" damping="0.4" user="0.47574 0.47574 2.5 0"/>
+                                            <geom class="bonemesh" quat="1 0 0 0" mesh="C6"/>
+                                            <geom class="bone" size="0.0086264 0.00524485" pos="0 0 0.00621101" type="cylinder"/>
+                                            <geom class="bone" size="0.0043132 0.00964461" pos="-0.0172528 0 0.00189781" quat="0.850651 0 0.525731 0" type="capsule"/>
+                                            <geom class="bone" size="0.00345056 0.021566" pos="-0.0086264 0 0.00621101" quat="0.707107 0.707107 0 0" type="capsule"/>
+                                            <geom class="mass" size="0.0388188 0.00690112" pos="0 0 0.00690112" type="cylinder" mass="0.13"/>
+                                            <geom name="C6_back" class="flesh" size="0.021566 0.0345056 0.0086264" pos="-0.0388188 0 0.00690112" type="ellipsoid"/>
+                                            <body name="C5" pos="0 0 0.0138022" quat="0.999048 0 -0.0436189 0">
+                                              <joint name="C5_C6_bend" range="-0.0872665 0.10472" damping="0.4" axis="0 1 0" user="0.26917 0.26291 2.5 0"/>
+                                              <joint name="C5_C6_side" range="-0.139626 0.139626" damping="0.4" axis="1 0 0" user="0.36933 0.36933 2.5 0"/>
+                                              <joint name="C5_C6_twist" range="-0.122173 0.122173" damping="0.4" user="0.47574 0.47574 2.5 0"/>
+                                              <geom class="bonemesh" quat="1 0 0 0" mesh="C5"/>
+                                              <geom class="bone" size="0.0086264 0.00557266" pos="0 0 0.0065992" type="cylinder"/>
+                                              <geom class="bone" size="0.0043132 0.00964461" pos="-0.0172528 0 0.002286" quat="0.850651 0 0.525731 0" type="capsule"/>
+                                              <geom class="bone" size="0.00345056 0.021566" pos="-0.0086264 0 0.0065992" quat="0.707107 0.707107 0 0" type="capsule"/>
+                                              <geom class="mass" size="0.0388188 0.00733244" pos="0 0 0.00733244" type="cylinder" mass="0.13"/>
+                                              <geom name="C5_back" class="flesh" size="0.021566 0.0345056 0.00905772" pos="-0.0388188 0 0.00733244" type="ellipsoid"/>
+                                              <body name="C4" pos="0 0 0.0146649" quat="0.999048 0 -0.0436189 0">
+                                                <joint name="C4_C5_bend" range="-0.0872665 0.10472" damping="0.4" axis="0 1 0" user="0.26917 0.26291 2.5 0"/>
+                                                <joint name="C4_C5_side" range="-0.191986 0.191986" damping="0.4" axis="1 0 0" user="0.36933 0.36933 2.5 0"/>
+                                                <joint name="C4_C5_twist" range="-0.122173 0.122173" damping="0.4" user="0.47574 0.47574 2.5 0"/>
+                                                <geom class="bonemesh" quat="1 0 0 0" mesh="C4"/>
+                                                <geom class="bone" size="0.0086264 0.00491705" pos="0 0 0.00582282" type="cylinder"/>
+                                                <geom class="bone" size="0.0043132 0.00964461" pos="-0.0172528 0 0.00150962" quat="0.850651 0 0.525731 0" type="capsule"/>
+                                                <geom class="bone" size="0.00345056 0.021566" pos="-0.0086264 0 0.00582282" quat="0.707107 0.707107 0 0" type="capsule"/>
+                                                <geom class="mass" size="0.0388188 0.0064698" pos="0 0 0.0064698" type="cylinder" mass="0.13"/>
+                                                <geom name="C4_back" class="flesh" size="0.021566 0.0345056 0.00819508" pos="-0.0388188 0 0.0064698" type="ellipsoid"/>
+                                                <body name="C3" pos="0 0 0.0129396" quat="0.999048 0 -0.0436189 0">
+                                                  <joint name="C3_C4_bend" range="-0.0698132 0.0872665" damping="0.4" axis="0 1 0" user="0.26917 0.26291 2.5 0"/>
+                                                  <joint name="C3_C4_side" range="-0.191986 0.191986" damping="0.4" axis="1 0 0" user="0.36933 0.36933 2.5 0"/>
+                                                  <joint name="C3_C4_twist" range="-0.122173 0.122173" damping="0.4" user="0.47574 0.47574 2.5 0"/>
+                                                  <geom class="bonemesh" quat="1 0 0 0" mesh="C3"/>
+                                                  <geom class="bone" size="0.0086264 0.00590046" pos="0 0 0.00698738" type="cylinder"/>
+                                                  <geom class="bone" size="0.0043132 0.00964461" pos="-0.0172528 0 0.00267418" quat="0.850651 0 0.525731 0" type="capsule"/>
+                                                  <geom class="bone" size="0.00345056 0.021566" pos="-0.0086264 0 0.00698738" quat="0.707107 0.707107 0 0" type="capsule"/>
+                                                  <geom class="mass" size="0.0388188 0.00776376" pos="0 0 0.00776376" type="cylinder" mass="0.13"/>
+                                                  <geom name="C3_back" class="flesh" size="0.021566 0.0345056 0.00948904" pos="-0.0388188 0 0.00776376" type="ellipsoid"/>
+                                                  <body name="C2" pos="0 0 0.0155275" quat="0.999391 0 -0.034899 0">
+                                                    <joint name="C2_C3_bend" range="-0.0523599 0.0698132" damping="0.4" axis="0 1 0" user="0.26917 0.26291 2.5 0"/>
+                                                    <joint name="C2_C3_side" range="-0.174533 0.174533" damping="0.4" axis="1 0 0" user="0.36933 0.36933 2.5 0"/>
+                                                    <joint name="C2_C3_twist" range="-0.0523599 0.0523599" damping="0.4" user="0.47574 0.47574 2.5 0"/>
+                                                    <geom class="bonemesh" quat="1 0 0 0" mesh="C2"/>
+                                                    <geom class="bone" size="0.0086264 0.00688387" pos="0 0 0.00815195" type="cylinder"/>
+                                                    <geom class="bone" size="0.0043132 0.00964461" pos="-0.0172528 0 0.00383875" quat="0.850651 0 0.525731 0" type="capsule"/>
+                                                    <geom class="bone" size="0.00345056 0.021566" pos="-0.0086264 0 0.00815195" quat="0.707107 0.707107 0 0" type="capsule"/>
+                                                    <geom class="mass" size="0.0388188 0.00905772" pos="0 0 0.00905772" type="cylinder" mass="0.13"/>
+                                                    <geom name="C2_back" class="flesh" size="0.021566 0.0345056 0.010783" pos="-0.0388188 0 0.00905772" type="ellipsoid"/>
+                                                    <body name="C1" pos="0 0 0.0181154" quat="0.999657 0 -0.0261769 0">
+                                                      <joint name="C1_C2_bend" range="-0.0872665 0.0872665" damping="0.4" axis="0 1 0" user="0.26917 0.26291 2.5 0"/>
+                                                      <joint name="C1_C2_side" range="-0.0523599 0.0523599" damping="0.4" axis="1 0 0" user="0.36933 0.36933 2.5 0"/>
+                                                      <joint name="C1_C2_twist" range="-0.698132 0.698132" damping="0.4" user="0.47574 0.47574 2.5 0"/>
+                                                      <geom class="bonemesh" quat="1 0 0 0" mesh="C1"/>
+                                                      <geom class="bone" size="0.0086264 0.00458925" pos="0 0 0.00543463" type="cylinder"/>
+                                                      <geom class="bone" size="0.0043132 0.00964461" pos="-0.0172528 0 0.00112143" quat="0.850651 0 0.525731 0" type="capsule"/>
+                                                      <geom class="bone" size="0.00345056 0.021566" pos="-0.0086264 0 0.00543463" quat="0.707107 0.707107 0 0" type="capsule"/>
+                                                      <geom class="mass" size="0.0388188 0.00603848" pos="0 0 0.00603848" type="cylinder" mass="0.12"/>
+                                                      <geom name="C1_back" class="flesh" size="0.021566 0.0345056 0.00776376" pos="-0.0388188 0 0.00603848" type="ellipsoid"/>
+                                                      <body name="skull" pos="0 0 0.012077" quat="0.999848 0 -0.017452 0">
+                                                        <joint name="C0_C1_bend" range="-0.261799 0.139626" damping="0.4" axis="0 1 0" user="0.26917 0.26291 2.5 0"/>
+                                                        <joint name="C0_C1_side" range="-0.0872665 0.0872665" damping="0.4" axis="1 0 0" user="0.36933 0.36933 2.5 0"/>
+                                                        <joint name="C0_C1_twist" range="-0.0523599 0.0523599" damping="0.4" user="0.47574 0.47574 2.5 0"/>
+                                                        <geom class="bonemesh" pos="0 0 0" quat="1 0 0 0" mesh="skull"/>
+                                                        <geom class="mass" size="0.0819508 0.064698 0.086264" pos="0.0172528 0 0.0345056" type="ellipsoid" mass="4"/>
+                                                        <geom class="bone" size="0.0819508 0.064698 0.0776376" pos="0.0086264 0 0.043132" type="ellipsoid"/>
+                                                        <geom class="bone" size="0.0388188 0.043132 0.0474452" pos="0.0560716 0 -0.0086264" type="ellipsoid"/>
+                                                        <geom class="bone" size="0.0103517" pos="0.0733244 0.0258792 0.0345056" rgba="0.2 0.2 0.2 1"/>
+                                                        <geom class="bone" size="0.0103517" pos="0.0733244 -0.0258792 0.0345056" rgba="0.2 0.2 0.2 1"/>
+                                                        <geom name="occiput" class="flesh" size="0.0948904" pos="0.0172528 0 0.0345056" contype="4"/>
+                                                        <geom name="head_side" class="flesh" size="0.0948904 0.0690112 0.0948904" pos="0.0172528 0 0.0345056" type="ellipsoid" contype="2"/>
+                                                        <site name="forehead" size="0.012" pos="0.086264 0 0.0690112"/>
+                                                        <site name="chin" size="0.012" pos="0.0733244 0 -0.043132"/>
+                                                        <site name="temple" size="0.012" pos="0.0517584 0.0603848 0.0603848"/>
+                                                        <site name="lm_ear_L" size="0.012" pos="0 0.0603848 0.0258792" group="2" rgba="0.9 0.3 0.2 1"/>
+                                                        <site name="lm_ear_R" size="0.012" pos="0 -0.0603848 0.0258792" group="2" rgba="0.9 0.3 0.2 1"/>
+                                                      </body>
+                                                    </body>
+                                                  </body>
+                                                </body>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <pair geom1="thigh_L" geom2="thigh_R"/>
+    <pair geom1="calf_L" geom2="calf_R"/>
+    <pair geom1="malleolus_L" geom2="malleolus_R"/>
+    <pair geom1="thigh_L" geom2="calf_R"/>
+    <pair geom1="calf_L" geom2="thigh_R"/>
+    <pair geom1="thigh_L" geom2="arm_L"/>
+    <pair geom1="thigh_R" geom2="arm_L"/>
+    <pair geom1="calf_L" geom2="arm_L"/>
+    <pair geom1="calf_R" geom2="arm_L"/>
+    <pair geom1="thigh_L" geom2="arm_R"/>
+    <pair geom1="thigh_R" geom2="arm_R"/>
+    <pair geom1="calf_L" geom2="arm_R"/>
+    <pair geom1="calf_R" geom2="arm_R"/>
+    <pair geom1="thigh_L" geom2="elbow_L"/>
+    <pair geom1="thigh_R" geom2="elbow_L"/>
+    <pair geom1="calf_L" geom2="elbow_L"/>
+    <pair geom1="calf_R" geom2="elbow_L"/>
+    <pair geom1="thigh_L" geom2="elbow_R"/>
+    <pair geom1="thigh_R" geom2="elbow_R"/>
+    <pair geom1="calf_L" geom2="elbow_R"/>
+    <pair geom1="calf_R" geom2="elbow_R"/>
+    <pair geom1="thigh_L" geom2="forearm_L"/>
+    <pair geom1="thigh_R" geom2="forearm_L"/>
+    <pair geom1="calf_L" geom2="forearm_L"/>
+    <pair geom1="calf_R" geom2="forearm_L"/>
+    <pair geom1="thigh_L" geom2="forearm_R"/>
+    <pair geom1="thigh_R" geom2="forearm_R"/>
+    <pair geom1="calf_L" geom2="forearm_R"/>
+    <pair geom1="calf_R" geom2="forearm_R"/>
+    <pair geom1="thigh_L" geom2="hand_L"/>
+    <pair geom1="thigh_R" geom2="hand_L"/>
+    <pair geom1="calf_L" geom2="hand_L"/>
+    <pair geom1="calf_R" geom2="hand_L"/>
+    <pair geom1="thigh_L" geom2="hand_R"/>
+    <pair geom1="thigh_R" geom2="hand_R"/>
+    <pair geom1="calf_L" geom2="hand_R"/>
+    <pair geom1="calf_R" geom2="hand_R"/>
+  </contact>
+</mujoco>

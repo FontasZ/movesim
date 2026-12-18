@@ -1,0 +1,27 @@
+{
+  "lengths": {
+    "thigh": 0.4027022984229359,
+    "shank": 0.3692238053704262,
+    "upper_arm": 0.28042386146380643,
+    "forearm": 0.2536576879936562,
+    "pelvis_width": 0.18294228340035285,
+    "shoulder_width": 0.3171193284765817,
+    "trunk": 0.5126055483783782,
+    "foot": 0.18068727591205183,
+    "neck": 0.2027550403363591
+  },
+  "height": null,
+  "mass": 70.0,
+  "source": "video",
+  "factors": {
+    "thigh": 0.8544,
+    "shank": 0.9231,
+    "foot": 1.0007,
+    "upper_arm": 0.967,
+    "forearm": 1.0353,
+    "pelvis_width": 0.7467,
+    "shoulder_width": 0.8852,
+    "trunk": 1.0301,
+    "neck": 0.8626
+  }
+}

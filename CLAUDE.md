@@ -29,6 +29,19 @@ The README describes how to run everything. `docs/knee-tilt-tuning.md` tells wha
   "Feldenkrais-style" and keep the trademark notice.
 - Bone meshes are CC BY-SA 4.0 with credit to BodyParts3D; the code is MIT.
 
+## The personal twin (branch `digital-twin`, experimental)
+
+- `src/movesim/twin/`: the reference body fitted to one person from video and following them
+  (README section, `docs/twin-protocol.md`, `docs/twin-evaluation.md`). It never changes the
+  reference body or the lessons; it scales a copy (MjSpec) and stands it up.
+- Rerun `uv run python -m movesim.twin.evaluate --cmu DIR --pose2sim DIR` after changing any
+  twin step; per-clip results are cached in `out/twin/eval/clips/` (delete them to redo).
+- Twin recordings for the player go to `web/lessons/test-twin-*` (hidden from the menu); not on
+  the public site's menu, but a merge to `master` publishes the files.
+- Open: camera calibration from the checkerboard video and clap sync are not in movesim yet;
+  no floor positions for the twin; the effort estimate is inflated by video noise (+~60 % on squats)
+  and its retest threshold (20 %) comes from only five squats.
+
 ## Open
 
 - The two Tally form links go in `web/forms.js` (buttons say "coming soon" until then); add a privacy

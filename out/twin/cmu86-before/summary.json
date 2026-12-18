@@ -1,0 +1,112 @@
+{
+ "title": "CMU subject 86, before: hips and back 20 % stiffer (simulated)",
+ "seconds": 30.0,
+ "lengths_cm": {
+  "thigh": 47.0,
+  "shank": 43.9,
+  "upper_arm": 33.5,
+  "forearm": 18.8,
+  "pelvis_width": 16.9,
+  "shoulder_width": 36.0,
+  "trunk": 51.2,
+  "foot": 11.6,
+  "neck": 11.6
+ },
+ "twin_height_m": 1.651,
+ "mass_kg": 70.2,
+ "fit_residual_mm": 13.7,
+ "rom_deg": {
+  "knee_L": 112.0,
+  "hip_L": 99.7,
+  "shoulder_L": 128.1,
+  "elbow_L": 125.2,
+  "knee_R": 72.7,
+  "hip_R": 91.7,
+  "shoulder_R": 124.7,
+  "elbow_R": 102.5,
+  "trunk_lean": 43.6,
+  "trunk_turn": 60.2,
+  "trunk_side": 29.5
+ },
+ "work_J": {
+  "hips_L": 1045.9,
+  "knees_L": 851.9,
+  "ankles_L": 597.0,
+  "hips_R": 1561.8,
+  "knees_R": 691.9,
+  "ankles_R": 568.5,
+  "spine": 604.2,
+  "shoulders_L": 336.6,
+  "arms_L": 40.2,
+  "shoulders_R": 365.6,
+  "arms_R": 32.6,
+  "neck": 36.9
+ },
+ "work_per_minute_J": 13466.2,
+ "squats": [
+  {
+   "t": 9.93,
+   "rise_m": 0.466,
+   "lift_J": 320.6,
+   "work_J": 371.7,
+   "cost_index": 1.159,
+   "work_share": {
+    "hips_L": 0.032,
+    "knees_L": 0.163,
+    "ankles_L": 0.082,
+    "hips_R": 0.527,
+    "knees_R": 0.0,
+    "ankles_R": 0.0,
+    "spine": 0.137,
+    "shoulders_L": 0.028,
+    "arms_L": 0.001,
+    "shoulders_R": 0.028,
+    "arms_R": 0.001,
+    "neck": 0.002
+   }
+  },
+  {
+   "t": 12.3,
+   "rise_m": 0.492,
+   "lift_J": 339.1,
+   "work_J": 327.3,
+   "cost_index": 0.965,
+   "work_share": {
+    "hips_L": 0.065,
+    "knees_L": 0.075,
+    "ankles_L": 0.021,
+    "hips_R": 0.632,
+    "knees_R": 0.0,
+    "ankles_R": 0.0,
+    "spine": 0.133,
+    "shoulders_L": 0.021,
+    "arms_L": 0.002,
+    "shoulders_R": 0.039,
+    "arms_R": 0.003,
+    "neck": 0.009
+   }
+  },
+  {
+   "t": 14.77,
+   "rise_m": 0.401,
+   "lift_J": 276.1,
+   "work_J": 349.2,
+   "cost_index": 1.265,
+   "work_share": {
+    "hips_L": 0.062,
+    "knees_L": 0.149,
+    "ankles_L": 0.089,
+    "hips_R": 0.403,
+    "knees_R": 0.076,
+    "ankles_R": 0.043,
+    "spine": 0.136,
+    "shoulders_L": 0.013,
+    "arms_L": 0.009,
+    "shoulders_R": 0.012,
+    "arms_R": 0.006,
+    "neck": 0.002
+   }
+  }
+ ],
+ "warnings": []
+}
